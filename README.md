@@ -8,10 +8,10 @@ An interactive internship and experiential learning platform offering specialize
 
 - **Domain-Specific Internship Tracks**: Industry-aligned tracks covering Full-Stack Web Development, Artificial Intelligence & Machine Learning, Mobile App Development, Cybersecurity, Cloud & DevOps, and UI/UX Design.
 - **Flexible Program Durations**: Custom enrollment options tailored for academic and professional goals:
-  - **4 Weeks**: Fast-paced intensive track with 3 key deliverables + ISO Certificate.
-  - **6 Weeks**: Standard university academic credit duration with scorecard & performance report.
-  - **3 Months**: Deep-dive domain mastery with 5 capstone projects.
-  - **6 Months**: Advanced production architecture, Letter of Recommendation (LOR), & placement assistance.
+  - **4 Weeks**: Fast-paced intensive track (Temporarily Paused).
+  - **6 Weeks**: Standard university academic credit duration (Temporarily Paused).
+  - **3 Months**: Deep-dive domain mastery with 5 capstone projects & certification (Active — [Apply via Form](https://forms.gle/9s45mJvfkQNFuxYGA)).
+  - **6 Months**: Advanced production architecture, Letter of Recommendation (LOR), & placement assistance (Active — [Apply via Form](https://forms.gle/9s45mJvfkQNFuxYGA)).
 - **AI-Powered Code Review & Mentoring**: Built-in integration with Google Gemini API (`@google/genai`) for real-time automated feedback, vulnerability detection, and code optimization recommendations.
 - **Verifiable Credential Verification**: Real-time certificate lookups and verification system for recruiters and academic institutions.
 - **Interactive Experience**: Built with smooth micro-interactions, responsive design, fluid transitions with Motion, and instant preloading.

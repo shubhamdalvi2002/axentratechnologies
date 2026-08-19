@@ -500,53 +500,77 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                     id: '4-weeks',
                     duration: '4 Weeks',
                     badge: '1 Month Internship',
-                    badgeBg: 'bg-blue-50 text-blue-700 border-blue-200',
-                    desc: 'Fast-paced intensive program. Ideal for quick hands-on project experience.',
+                    badgeBg: 'bg-slate-100 text-slate-500 border-slate-200',
+                    desc: 'Fast-paced intensive program. Hands-on foundational project execution.',
                     deliverables: '3 Projects + ISO Cert',
-                    paymentUrl: 'https://forms.gle/aJddkF33gm9GzMrq5',
+                    disabled: true,
+                    statusText: 'Temporarily Disabled',
+                    paymentUrl: '',
                   },
                   {
                     id: '6-weeks',
                     duration: '6 Weeks',
                     badge: '1.5 Month Internship',
-                    badgeBg: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+                    badgeBg: 'bg-slate-100 text-slate-500 border-slate-200',
                     desc: 'Standard academic credit duration matching university requirements.',
                     deliverables: '4 Projects + Scorecard',
-                    paymentUrl: 'https://forms.gle/oxM8H4yo7qefGiQc6',
+                    disabled: true,
+                    statusText: 'Temporarily Disabled',
+                    paymentUrl: '',
                   },
                   {
                     id: '3-months',
                     duration: '3 Months',
                     badge: '3 Month Internship',
                     badgeBg: 'bg-purple-50 text-purple-700 border-purple-200',
-                    desc: 'Deep-dive domain mastery. Build complex full-stack applications.',
-                    deliverables: '5 Capstone Projects',
-                    paymentUrl: 'https://forms.gle/P9yC95ZYWkA9zVVE6',
+                    desc: 'Deep-dive domain mastery. Build complex full-stack applications & capstones.',
+                    deliverables: '5 Capstone Projects + Certification',
+                    disabled: false,
+                    statusText: 'Admissions Open',
+                    paymentUrl: 'https://forms.gle/9s45mJvfkQNFuxYGA',
                   },
                   {
                     id: '6-months',
                     duration: '6 Months',
                     badge: '6 Month Internship',
                     badgeBg: 'bg-amber-50 text-amber-800 border-amber-200',
-                    desc: 'Production experience, LOR & Placement Assistance.',
-                    deliverables: 'Advanced Architecture + LOR',
-                    paymentUrl: 'https://forms.gle/e5b45ed3dzF1FpCHA',
+                    desc: 'Production experience, Letter of Recommendation (LOR) & Placement Assistance.',
+                    deliverables: 'Advanced Architecture + LOR & Cert',
+                    disabled: false,
+                    statusText: 'Admissions Open',
+                    paymentUrl: 'https://forms.gle/9s45mJvfkQNFuxYGA',
                   },
                 ].map((plan) => {
                   const isSelected = selectedDuration === plan.duration;
+                  const isDisabled = plan.disabled;
+
                   return (
                     <div
                       key={plan.id}
-                      onClick={() => setSelectedDuration(plan.duration as any)}
-                      className={`p-3 rounded-xl border transition-all duration-300 ease-in-out cursor-pointer flex flex-col justify-between space-y-2.5 relative overflow-hidden hover:-translate-y-1 hover:shadow-md hover:border-blue-300 ${
-                        isSelected
-                          ? 'bg-blue-50/50 border-blue-500 ring-2 ring-blue-500/20 shadow-md -translate-y-0.5'
-                          : 'bg-white border-slate-200 shadow-2xs'
+                      onClick={() => {
+                        if (isDisabled) {
+                          onToast(`${plan.duration} internship is temporarily disabled. Please apply for 3 or 6 Months duration.`);
+                          return;
+                        }
+                        setSelectedDuration(plan.duration as any);
+                      }}
+                      className={`p-3 rounded-xl border transition-all duration-300 ease-in-out flex flex-col justify-between space-y-2.5 relative overflow-hidden ${
+                        isDisabled
+                          ? 'bg-slate-50/70 border-slate-200/80 opacity-65 cursor-not-allowed'
+                          : isSelected
+                          ? 'bg-blue-50/50 border-blue-500 ring-2 ring-blue-500/20 shadow-md -translate-y-0.5 cursor-pointer'
+                          : 'bg-white border-slate-200 shadow-2xs hover:-translate-y-1 hover:shadow-md hover:border-blue-300 cursor-pointer'
                       }`}
                     >
-                      {isSelected && (
+                      {isSelected && !isDisabled && (
                         <div className="absolute top-0 right-0 bg-blue-600 text-white p-1 rounded-bl-lg shadow-xs">
                           <CheckCircle2 className="w-3.5 h-3.5" />
+                        </div>
+                      )}
+
+                      {isDisabled && (
+                        <div className="absolute top-0 right-0 bg-slate-200 text-slate-600 text-[9px] font-bold px-2 py-0.5 rounded-bl-lg uppercase tracking-wider">
+                          Paused
                         </div>
                       )}
 
@@ -555,35 +579,54 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                           <span className={`px-2 py-0.5 rounded-md border text-[10px] font-semibold ${plan.badgeBg}`}>
                             {plan.badge}
                           </span>
+                          {isDisabled && (
+                            <span className="text-[10px] font-semibold text-rose-600 bg-rose-50 border border-rose-100 px-1.5 py-0.5 rounded">
+                              Disabled
+                            </span>
+                          )}
                         </div>
 
-                        <div className="text-sm font-bold text-slate-900">
+                        <div className={`text-sm font-bold ${isDisabled ? 'text-slate-500 line-through decoration-slate-300' : 'text-slate-900'}`}>
                           {plan.duration} Internship
                         </div>
 
-                        <p className="text-[11px] text-slate-600 leading-snug line-clamp-2">
+                        <p className="text-[11px] text-slate-500 leading-snug line-clamp-2">
                           {plan.desc}
                         </p>
                       </div>
 
                       <div className="pt-2 border-t border-slate-100/80 space-y-2">
                         <div className="text-[10px] font-medium text-slate-500 flex items-center gap-1">
-                          <Sparkles className="w-3 h-3 text-blue-600 shrink-0" />
+                          <Sparkles className={`w-3 h-3 ${isDisabled ? 'text-slate-400' : 'text-blue-600'} shrink-0`} />
                           <span>{plan.deliverables}</span>
                         </div>
 
-                        <button
-                          onClick={(e) => {
-                            e.stopPropagation();
-                            setSelectedDuration(plan.duration as any);
-                            onEnroll(domain);
-                            onToast(`Redirecting to registration for ${plan.duration} ${domain.title} Internship...`);
-                            window.open(plan.paymentUrl, '_blank', 'noopener,noreferrer');
-                          }}
-                          className="w-full py-1.5 px-2.5 rounded-lg font-semibold text-xs transition-all duration-300 ease-in-out flex items-center justify-center gap-1 cursor-pointer bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
-                        >
-                          <span>{isSelected ? `Apply for ${plan.duration}` : `Apply (${plan.duration})`}</span>
-                        </button>
+                        {isDisabled ? (
+                          <button
+                            type="button"
+                            disabled
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              onToast(`${plan.duration} internship is temporarily disabled. Please apply for 3 or 6 Months duration.`);
+                            }}
+                            className="w-full py-1.5 px-2.5 rounded-lg font-semibold text-xs flex items-center justify-center gap-1 cursor-not-allowed bg-slate-100 text-slate-400 border border-slate-200 shadow-none"
+                          >
+                            <span>Temporarily Disabled</span>
+                          </button>
+                        ) : (
+                          <button
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setSelectedDuration(plan.duration as any);
+                              onEnroll(domain);
+                              onToast(`Redirecting to registration for ${plan.duration} ${domain.title} Internship...`);
+                              window.open(plan.paymentUrl, '_blank', 'noopener,noreferrer');
+                            }}
+                            className="w-full py-1.5 px-2.5 rounded-lg font-semibold text-xs transition-all duration-300 ease-in-out flex items-center justify-center gap-1 cursor-pointer bg-blue-600 hover:bg-blue-700 text-white shadow-xs"
+                          >
+                            <span>{isSelected ? `Apply for ${plan.duration}` : `Apply (${plan.duration})`}</span>
+                          </button>
+                        )}
                       </div>
                     </div>
                   );
@@ -598,7 +641,7 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                     <Clock className="w-4 h-4" />
                   </div>
                   <div className="text-xs font-bold text-slate-900">Flexible Duration</div>
-                  <div className="text-[11px] text-slate-500">4 Weeks • Self-Paced Learning</div>
+                  <div className="text-[11px] text-slate-500">3 & 6 Months • Self-Paced & Mentored</div>
                 </div>
 
                 <div className="p-4 rounded-xl bg-white border border-slate-200/80 shadow-2xs space-y-1">
