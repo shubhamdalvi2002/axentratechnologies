@@ -1,203 +1,286 @@
-/**
- * @license
- * SPDX-License-Identifier: Apache-2.0
- */
-
-import React, { useState, useEffect } from 'react';
-import { DomainTrack, TaskItem, CertificateData, ViewMode } from './types';
+import React, { Suspense, lazy, useEffect, useState } from 'react';
+import { AnimatePresence, motion } from 'motion/react';
+import { CertificateData, DomainTrack, TaskItem, ViewMode } from './types';
 import {
+  getActiveDomainId,
+  getStoredCertificates,
   getStoredDomains,
   getStoredTasks,
-  getStoredCertificates,
-  getActiveDomainId,
   setActiveDomainId,
 } from './lib/storage';
-
-import { Header } from './components/Header';
-import { Hero } from './components/Hero';
-import { CompanyMarquee } from './components/CompanyMarquee';
-import { DomainGrid } from './components/DomainGrid';
-import { ProcessSteps } from './components/ProcessSteps';
-import { TrustBadges } from './components/TrustBadges';
-import { CertificateSection } from './components/CertificateSection';
-import { AboutSection } from './components/AboutSection';
-import { Footer } from './components/Footer';
-import { DomainDetailPage } from './components/DomainDetailPage';
+import { RouterProvider, useRouter } from './lib/router';
+import { CorporateHeader } from './components/CorporateHeader';
+import { CorporateFooter } from './components/CorporateFooter';
 import { Preloader } from './components/Preloader';
-import { AuroraBackground } from './components/AuroraBackground';
-import { motion, AnimatePresence } from 'motion/react';
+import { PageMeta } from './components/PageMeta';
+import { HomePage } from './pages/HomePage';
+import { ServicesPage } from './pages/ServicesPage';
+import { PortfolioPage } from './pages/PortfolioPage';
+import { AboutPage } from './pages/AboutPage';
+import { ContactPage } from './pages/ContactPage';
+import { InternshipsLandingPage } from './pages/InternshipsLandingPage';
+import { LegalPage } from './pages/LegalPage';
+import { Container } from './components/ui/Container';
+import { Section } from './components/ui/Section';
+import { Button } from './components/ui/Button';
 
-export default function App() {
-  const [viewMode, setViewMode] = useState<ViewMode>('landing');
+// Lazy-load internship workspace modules so corporate landing loads fast
+const InternshipWorkspaceLayout = lazy(() =>
+  import('./components/InternshipWorkspaceLayout').then((m) => ({
+    default: m.InternshipWorkspaceLayout,
+  }))
+);
+const DomainGrid = lazy(() =>
+  import('./components/DomainGrid').then((m) => ({ default: m.DomainGrid }))
+);
+const DomainDetailPage = lazy(() =>
+  import('./components/DomainDetailPage').then((m) => ({ default: m.DomainDetailPage }))
+);
+const CertificateSection = lazy(() =>
+  import('./components/CertificateSection').then((m) => ({ default: m.CertificateSection }))
+);
+const ProcessSteps = lazy(() =>
+  import('./components/ProcessSteps').then((m) => ({ default: m.ProcessSteps }))
+);
+
+const WorkspaceFallback: React.FC = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-slate-50 text-slate-500 text-sm">
+    Loading internship workspace...
+  </div>
+);
+
+function AppContent() {
+  const { pathname, navigate } = useRouter();
 
   const [domains, setDomains] = useState<DomainTrack[]>([]);
   const [tasks, setTasks] = useState<TaskItem[]>([]);
   const [certificates, setCertificates] = useState<CertificateData[]>([]);
-
   const [activeDomainId, setActiveDomainIdState] = useState<string>('react-web-dev');
-  const [selectedTrackDomain, setSelectedTrackDomain] = useState<DomainTrack | null>(null);
-
   const [toastMessage, setToastMessage] = useState<string | null>(null);
 
-  // Scroll to top on viewMode change
   useEffect(() => {
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
-  }, [viewMode]);
-
-  // Load initial data from local storage / seeds
-  const refreshData = () => {
-    const loadedDomains = getStoredDomains();
-    const loadedTasks = getStoredTasks();
-    const loadedCerts = getStoredCertificates();
-    const activeId = getActiveDomainId();
-
-    setDomains(loadedDomains);
-    setTasks(loadedTasks);
-    setCertificates(loadedCerts);
-    setActiveDomainIdState(activeId);
-  };
-
-  useEffect(() => {
-    refreshData();
+    setDomains(getStoredDomains());
+    setTasks(getStoredTasks());
+    setCertificates(getStoredCertificates());
+    setActiveDomainIdState(getActiveDomainId());
   }, []);
 
-  const activeDomain = domains.find(d => d.id === activeDomainId) || domains[0] || {
-    id: 'java-fullstack',
-    title: 'Java Full Stack',
-    icon: '☕',
-    desc: 'Spring Boot REST APIs, Microservices & React frontend integrations.',
-    longDesc: 'Master end-to-end Enterprise application development.',
-    tags: ['Java', 'Spring', 'SQL', 'React'],
-    totalTasks: 5,
-    category: 'Software',
+  // Redirect legacy paths cleanly
+  useEffect(() => {
+    if (pathname === '/domains') {
+      navigate('/internships/domains', { replace: true });
+    } else if (pathname.startsWith('/domains/')) {
+      const id = pathname.slice('/domains/'.length);
+      navigate(`/internships/domains/${id}`, { replace: true });
+    } else if (pathname === '/certificates' || pathname === '/verify' || pathname === '/verify_cert') {
+      navigate('/internships/certificates', { replace: true });
+    } else if (pathname === '/how-it-works') {
+      navigate('/internships/how-it-works', { replace: true });
+    }
+  }, [pathname, navigate]);
+
+  const showToast = (msg: string) => {
+    setToastMessage(msg);
+    window.setTimeout(() => setToastMessage(null), 3200);
+  };
+
+  // Compatibility bridge for legacy ViewMode callbacks inside DomainGrid
+  const handleLegacyViewMode = (mode: ViewMode) => {
+    switch (mode) {
+      case 'landing':
+        navigate('/internships');
+        break;
+      case 'domains':
+        navigate('/internships/domains');
+        break;
+      case 'domain_detail':
+        navigate(`/internships/domains/${activeDomainId}`);
+        break;
+      case 'verify_cert':
+        navigate('/internships/certificates');
+        break;
+      case 'about':
+        navigate('/about');
+        break;
+    }
   };
 
   const handleSelectDomainClick = (domain: DomainTrack) => {
-    setSelectedTrackDomain(domain);
-    setViewMode('domain_detail');
+    navigate(`/internships/domains/${domain.id}`);
   };
 
   const handleEnrollDomainTrack = (domain: DomainTrack) => {
     setActiveDomainId(domain.id);
     setActiveDomainIdState(domain.id);
-    setToastMessage(`Enrolled in ${domain.title} track!`);
-    setTimeout(() => setToastMessage(null), 3000);
+    showToast(`Enrolled in ${domain.title} track!`);
   };
 
-  const handleRequestCustomDomain = () => {
-    setToastMessage('Custom Domain proposal submitted! Our curriculum team will review.');
-    setTimeout(() => setToastMessage(null), 3500);
+  const activeDomain =
+    domains.find((d) => d.id === activeDomainId) || domains[0] || {
+      id: 'react-web-dev',
+      title: 'React.js Web Development',
+      icon: '⚛️',
+      desc: 'Build modern responsive SPA web apps with React.js, Hooks, state management, and API integrations.',
+      longDesc:
+        'Master modern React.js client development, component design patterns, Redux/Zustand state management, and REST API integration.',
+      tags: ['React.js', 'JavaScript', 'Hooks', 'Web'],
+      totalTasks: 5,
+      category: 'Software' as const,
+    };
+
+  const isInternshipSubRoute =
+    pathname === '/internships/domains' ||
+    pathname.startsWith('/internships/domains/') ||
+    pathname === '/internships/certificates' ||
+    pathname === '/internships/how-it-works';
+
+  const renderRoute = () => {
+    if (pathname === '/') {
+      return <HomePage />;
+    }
+
+    if (pathname === '/services') {
+      return <ServicesPage />;
+    }
+
+    if (pathname.startsWith('/services/')) {
+      const slug = pathname.slice('/services/'.length);
+      return <ServicesPage selectedSlug={slug} />;
+    }
+
+    if (pathname === '/portfolio') {
+      return <PortfolioPage />;
+    }
+
+    if (pathname === '/about') {
+      return <AboutPage />;
+    }
+
+    if (pathname === '/contact') {
+      return <ContactPage />;
+    }
+
+    if (pathname === '/privacy') {
+      return <LegalPage type="privacy" />;
+    }
+
+    if (pathname === '/terms') {
+      return <LegalPage type="terms" />;
+    }
+
+    if (pathname === '/internships') {
+      return <InternshipsLandingPage />;
+    }
+
+    if (pathname === '/internships/domains') {
+      return (
+        <Suspense fallback={<WorkspaceFallback />}>
+          <PageMeta
+            title="Internship Domain Tracks — Axentra Technologies"
+            description="Browse specialized virtual internship tracks across software development, data science, cloud, and design."
+          />
+          <InternshipWorkspaceLayout>
+            <DomainGrid
+              domains={domains}
+              selectedDomainId={activeDomainId}
+              onSelectDomain={handleSelectDomainClick}
+              setViewMode={handleLegacyViewMode}
+            />
+          </InternshipWorkspaceLayout>
+        </Suspense>
+      );
+    }
+
+    if (pathname.startsWith('/internships/domains/')) {
+      const domainId = pathname.slice('/internships/domains/'.length);
+      const matchedDomain = domains.find((d) => d.id === domainId) || activeDomain;
+
+      return (
+        <Suspense fallback={<WorkspaceFallback />}>
+          <PageMeta
+            title={`${matchedDomain.title} Internship — Axentra Technologies`}
+            description={matchedDomain.desc}
+          />
+          <InternshipWorkspaceLayout>
+            <DomainDetailPage
+              domain={matchedDomain}
+              tasks={tasks}
+              onBack={() => navigate('/internships/domains')}
+              onEnroll={handleEnrollDomainTrack}
+              isEnrolled={activeDomainId === matchedDomain.id}
+              onToast={showToast}
+            />
+          </InternshipWorkspaceLayout>
+        </Suspense>
+      );
+    }
+
+    if (pathname === '/internships/certificates') {
+      return (
+        <Suspense fallback={<WorkspaceFallback />}>
+          <PageMeta
+            title="Verify Certificates — Axentra Technologies"
+            description="Verify Axentra Technologies internship completion certificates using their unique verification ID."
+          />
+          <InternshipWorkspaceLayout>
+            <CertificateSection certificates={certificates} />
+          </InternshipWorkspaceLayout>
+        </Suspense>
+      );
+    }
+
+    if (pathname === '/internships/how-it-works') {
+      return (
+        <Suspense fallback={<WorkspaceFallback />}>
+          <PageMeta
+            title="How Internships Work — Axentra Technologies"
+            description="Learn how the Axentra Technologies experiential internship roadmap, deliverables, and certificate verification work."
+          />
+          <InternshipWorkspaceLayout>
+            <ProcessSteps />
+          </InternshipWorkspaceLayout>
+        </Suspense>
+      );
+    }
+
+    // Fallback 404 page
+    return (
+      <Section variant="white" className="py-28">
+        <PageMeta
+          title="Page Not Found — Axentra Technologies"
+          description="The requested page could not be found on Axentra Technologies."
+        />
+        <Container size="narrow">
+          <div className="text-center space-y-5">
+            <p className="text-[13px] font-medium text-[#6e6e73]">404</p>
+            <h1 className="text-[clamp(2rem,4vw,3rem)] font-semibold tracking-[-0.025em] text-[#1d1d1f]">
+              The page you’re looking for can’t be found.
+            </h1>
+            <p className="text-[16px] text-[#6e6e73]">
+              Explore our software services or return to the Axentra Technologies homepage.
+            </p>
+            <div className="pt-2 flex items-center justify-center gap-4">
+              <Button to="/" variant="primary">
+                Go to Home
+              </Button>
+              <Button to="/services" variant="link">
+                Explore Services
+              </Button>
+            </div>
+          </div>
+        </Container>
+      </Section>
+    );
   };
 
   return (
-    <div className="min-h-screen bg-slate-50 text-slate-900 font-sans antialiased selection:bg-indigo-600 selection:text-white relative">
-      {/* SaaS Preloader */}
+    <div className={isInternshipSubRoute ? 'min-h-screen flex flex-col bg-slate-50' : 'corp-theme min-h-screen flex flex-col'}>
       <Preloader />
+      <CorporateHeader />
 
-      {/* Ambient Animated Aurora Gradient Background */}
-      <AuroraBackground />
+      <main className="flex-1">{renderRoute()}</main>
 
-      {/* Header Navigation */}
-      <Header
-        viewMode={viewMode}
-        setViewMode={setViewMode}
-        selectedDomainTitle={activeDomain.title}
-        onSelectDomain={() => setViewMode('domains')}
-      />
-
-      {/* Main Views Routing with Smooth Page Transitions */}
-      <main className="relative z-10 pt-16 md:pt-20">
-        <AnimatePresence mode="wait">
-          {viewMode === 'landing' && (
-            <motion.div
-              key="landing"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <Hero setViewMode={setViewMode} />
-              <DomainGrid
-                domains={domains}
-                selectedDomainId={activeDomainId}
-                onSelectDomain={handleSelectDomainClick}
-                setViewMode={setViewMode}
-                onRequestCustomDomain={handleRequestCustomDomain}
-              />
-              <CompanyMarquee />
-              <ProcessSteps />
-              <TrustBadges />
-            </motion.div>
-          )}
-
-          {viewMode === 'domains' && (
-            <motion.div
-              key="domains"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <DomainGrid
-                domains={domains}
-                selectedDomainId={activeDomainId}
-                onSelectDomain={handleSelectDomainClick}
-                setViewMode={setViewMode}
-                onRequestCustomDomain={handleRequestCustomDomain}
-              />
-            </motion.div>
-          )}
-
-          {viewMode === 'domain_detail' && (
-            <motion.div
-              key="domain_detail"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <DomainDetailPage
-                domain={selectedTrackDomain || activeDomain}
-                tasks={tasks}
-                onBack={() => setViewMode('domains')}
-                onEnroll={handleEnrollDomainTrack}
-                isEnrolled={activeDomainId === (selectedTrackDomain?.id || activeDomain.id)}
-                onToast={(msg) => {
-                  setToastMessage(msg);
-                  setTimeout(() => setToastMessage(null), 3000);
-                }}
-              />
-            </motion.div>
-          )}
-
-          {viewMode === 'verify_cert' && (
-            <motion.div
-              key="verify_cert"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <CertificateSection certificates={certificates} />
-            </motion.div>
-          )}
-
-          {viewMode === 'about' && (
-            <motion.div
-              key="about"
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              exit={{ opacity: 0, y: -10 }}
-              transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-            >
-              <AboutSection setViewMode={setViewMode} />
-            </motion.div>
-          )}
-        </AnimatePresence>
-      </main>
-
-      {/* Footer */}
-      <Footer setViewMode={setViewMode} />
+      <CorporateFooter />
 
       {/* Global Toast Notification */}
       <AnimatePresence>
@@ -207,9 +290,8 @@ export default function App() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 10, scale: 0.95 }}
             transition={{ duration: 0.25 }}
-            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-xl bg-slate-900/90 backdrop-blur-md border border-slate-700 text-xs text-white shadow-2xl flex items-center gap-2.5"
+            className="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-5 py-3 rounded-full bg-[#1d1d1f]/95 backdrop-blur-md border border-white/10 text-xs text-white shadow-2xl flex items-center gap-2.5"
           >
-            <span className="w-2 h-2 rounded-full bg-emerald-400 animate-ping" />
             <span className="font-medium">{toastMessage}</span>
           </motion.div>
         )}
@@ -218,3 +300,10 @@ export default function App() {
   );
 }
 
+export default function App() {
+  return (
+    <RouterProvider>
+      <AppContent />
+    </RouterProvider>
+  );
+}

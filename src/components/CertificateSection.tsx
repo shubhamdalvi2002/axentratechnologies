@@ -115,7 +115,7 @@ export const CertificateSection: React.FC<CertificateSectionProps> = ({
                 <p><span className="font-semibold">Candidate Name:</span> {verifiedResult.studentName}</p>
                 <p><span className="font-semibold">Domain Track:</span> {verifiedResult.domainTitle}</p>
                 <p><span className="font-semibold">Verification ID:</span> <code className="bg-emerald-100 text-emerald-800 px-1.5 py-0.5 rounded font-mono">{verifiedResult.verificationCode}</code></p>
-                <p><span className="font-semibold">Issue Date:</span> {verifiedResult.issueDate}</p>
+                <p><span className="font-semibold">Issue Date:</span> {verifiedResult.issuedAt}</p>
                 <p><span className="font-semibold">Status:</span> <span className="text-emerald-700 font-bold">Authentic & Verified (ISO 9001:2015)</span></p>
               </div>
             </motion.div>

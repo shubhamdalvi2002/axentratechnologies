@@ -17,6 +17,111 @@ app.get('/api/health', (req, res) => {
   res.json({ status: 'ok', timestamp: new Date().toISOString() });
 });
 
+function escapeHtml(value: string): string {
+  return value
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function asCleanString(value: unknown, maxLength: number): string {
+  if (typeof value !== 'string') return '';
+  return value.trim().slice(0, maxLength);
+}
+
+// Contact form endpoint (mirrors Vercel serverless /api/contact)
+app.post('/api/contact', async (req, res) => {
+  try {
+    const body = (req.body && typeof req.body === 'object' ? req.body : {}) as Record<string, unknown>;
+
+    if (asCleanString(body.website, 200).length > 0) {
+      return res.status(200).json({ ok: true });
+    }
+
+    const fullName = asCleanString(body.fullName, 120);
+    const company = asCleanString(body.company, 160);
+    const email = asCleanString(body.email, 160);
+    const phone = asCleanString(body.phone, 40);
+    const service = asCleanString(body.service, 120);
+    const projectType = asCleanString(body.projectType, 80);
+    const budget = asCleanString(body.budget, 80);
+    const timeline = asCleanString(body.timeline, 80);
+    const description = asCleanString(body.description, 5000);
+
+    if (!fullName || fullName.length < 2) {
+      return res.status(400).json({ error: 'Please provide your full name.' });
+    }
+    if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+      return res.status(400).json({ error: 'Please provide a valid email address.' });
+    }
+    if (!service) {
+      return res.status(400).json({ error: 'Please select the service you are looking for.' });
+    }
+    if (!description || description.length < 20) {
+      return res.status(400).json({ error: 'Please share at least 20 characters describing your project.' });
+    }
+
+    const resendApiKey = process.env.RESEND_API_KEY;
+    const toEmail = process.env.CONTACT_TO_EMAIL;
+    const fromEmail = process.env.CONTACT_FROM_EMAIL;
+
+    if (!resendApiKey || !toEmail || !fromEmail) {
+      return res.status(501).json({
+        code: 'NOT_CONFIGURED',
+        error: 'Direct email delivery is not configured yet. Please send via your email client.',
+      });
+    }
+
+    const html = `
+      <div style="font-family: -apple-system, BlinkMacSystemFont, 'Inter', sans-serif; color: #1d1d1f; max-width: 640px;">
+        <h2 style="margin-bottom: 16px;">New Project Inquiry — Axentra Technologies</h2>
+        <table style="width: 100%; border-collapse: collapse; font-size: 14px;">
+          <tr><td style="padding: 8px 0; color: #6e6e73; width: 160px;">Full Name</td><td style="padding: 8px 0;"><strong>${escapeHtml(fullName)}</strong></td></tr>
+          <tr><td style="padding: 8px 0; color: #6e6e73;">Email</td><td style="padding: 8px 0;">${escapeHtml(email)}</td></tr>
+          ${company ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Company</td><td style="padding: 8px 0;">${escapeHtml(company)}</td></tr>` : ''}
+          ${phone ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Phone</td><td style="padding: 8px 0;">${escapeHtml(phone)}</td></tr>` : ''}
+          <tr><td style="padding: 8px 0; color: #6e6e73;">Service Required</td><td style="padding: 8px 0;">${escapeHtml(service)}</td></tr>
+          ${projectType ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Project Type</td><td style="padding: 8px 0;">${escapeHtml(projectType)}</td></tr>` : ''}
+          ${budget ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Estimated Budget</td><td style="padding: 8px 0;">${escapeHtml(budget)}</td></tr>` : ''}
+          ${timeline ? `<tr><td style="padding: 8px 0; color: #6e6e73;">Timeline</td><td style="padding: 8px 0;">${escapeHtml(timeline)}</td></tr>` : ''}
+        </table>
+        <div style="margin-top: 20px; padding-top: 16px; border-top: 1px solid #e5e5e7;">
+          <p style="color: #6e6e73; font-size: 13px; margin-bottom: 6px;">Project Description</p>
+          <p style="white-space: pre-wrap; line-height: 1.6; font-size: 14px;">${escapeHtml(description)}</p>
+        </div>
+      </div>
+    `;
+
+    const resendResponse = await fetch('https://api.resend.com/emails', {
+      method: 'POST',
+      headers: {
+        Authorization: `Bearer ${resendApiKey}`,
+        'Content-Type': 'application/json',
+      },
+      body: JSON.stringify({
+        from: fromEmail,
+        to: [toEmail],
+        reply_to: email,
+        subject: `New Project Inquiry: ${service} — ${fullName}`,
+        html,
+      }),
+    });
+
+    if (!resendResponse.ok) {
+      return res.status(502).json({
+        error: 'Could not deliver message right now. Please try again or use direct email.',
+      });
+    }
+
+    return res.status(200).json({ ok: true });
+  } catch (err) {
+    console.error('Error in /api/contact:', err);
+    return res.status(500).json({ error: 'Failed to process contact inquiry.' });
+  }
+});
+
 // AI Mentor Task Review Endpoint using Gemini 2.5 Flash
 app.post('/api/ai-review-task', async (req, res) => {
   try {

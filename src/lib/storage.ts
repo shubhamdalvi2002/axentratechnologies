@@ -59,9 +59,9 @@ export function setActiveDomainId(id: string): void {
 export function getUserInfo(): { name: string; email: string } {
   try {
     const data = localStorage.getItem(KEYS.USER_INFO);
-    return data ? JSON.parse(data) : { name: 'Shubham Dalvi', email: 'shubhamdalvi7218@gmail.com' };
+    return data ? JSON.parse(data) : { name: 'Internship Candidate', email: '' };
   } catch {
-    return { name: 'Shubham Dalvi', email: 'shubhamdalvi7218@gmail.com' };
+    return { name: 'Internship Candidate', email: '' };
   }
 }
 

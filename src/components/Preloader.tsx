@@ -39,12 +39,12 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
             transition={{ duration: 0.5, ease: 'easeOut' }}
             className="relative z-10 flex flex-col items-center gap-6"
           >
-            {/* Animated Brand Mark */}
+            {/* Brand Mark */}
             <div className="p-3 rounded-2xl bg-slate-900/80 border border-slate-800 shadow-2xl backdrop-blur-md relative">
-              <CompanyLogo size="lg" className="scale-110" />
+              <CompanyLogo size="lg" dark />
             </div>
 
-            {/* Glowing Loading Line */}
+            {/* Subtle Loading Line */}
             <div className="w-48 h-1 bg-slate-800/80 rounded-full overflow-hidden relative shadow-inner">
               <motion.div
                 initial={{ x: '-100%' }}
@@ -54,18 +54,17 @@ export const Preloader: React.FC<PreloaderProps> = ({ onComplete }) => {
                   duration: 1.2,
                   ease: 'easeInOut',
                 }}
-                className="w-full h-full bg-gradient-to-r from-transparent via-indigo-500 to-blue-500 rounded-full shadow-[0_0_12px_rgba(99,102,241,0.8)]"
+                className="w-full h-full bg-gradient-to-r from-transparent via-blue-500 to-indigo-500 rounded-full"
               />
             </div>
 
-            {/* Status text */}
             <motion.p
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               transition={{ delay: 0.2, duration: 0.4 }}
-              className="text-[11px] font-mono text-slate-400 tracking-widest uppercase"
+              className="text-[11px] font-medium text-slate-400 tracking-widest uppercase"
             >
-              Axentra Internship Engine v2.4
+              Axentra Technologies
             </motion.p>
           </motion.div>
         </motion.div>

@@ -1,131 +1,122 @@
-# Axentra Technologies — Real Tasks Platform
+# Axentra Technologies
 
-An interactive internship and experiential learning platform offering specialized domain tracks, real-world task execution, instant AI code review & feedback, structured task submissions, and verifiable certificate validation.
-
----
-
-## 🌟 Key Features
-
-- **Domain-Specific Internship Tracks**: Industry-aligned tracks covering Full-Stack Web Development, Artificial Intelligence & Machine Learning, Mobile App Development, Cybersecurity, Cloud & DevOps, and UI/UX Design.
-- **Flexible Program Durations**: Custom enrollment options tailored for academic and professional goals:
-  - **4 Weeks**: Fast-paced intensive track (Temporarily Paused).
-  - **6 Weeks**: Standard university academic credit duration (Temporarily Paused).
-  - **3 Months**: Deep-dive domain mastery with 5 capstone projects & certification (Active — [Apply via Form](https://forms.gle/9s45mJvfkQNFuxYGA)).
-  - **6 Months**: Advanced production architecture, Letter of Recommendation (LOR), & placement assistance (Active — [Apply via Form](https://forms.gle/9s45mJvfkQNFuxYGA)).
-- **AI-Powered Code Review & Mentoring**: Built-in integration with Google Gemini API (`@google/genai`) for real-time automated feedback, vulnerability detection, and code optimization recommendations.
-- **Verifiable Credential Verification**: Real-time certificate lookups and verification system for recruiters and academic institutions.
-- **Interactive Experience**: Built with smooth micro-interactions, responsive design, fluid transitions with Motion, and instant preloading.
+Axentra Technologies helps businesses, startups, and organizations turn ideas into digital products and custom software solutions. The web application combines the primary corporate website with a separate Experiential Learning & Virtual Internship portal.
 
 ---
 
-## 🛠️ Tech Stack
+## Core Capabilities & Services
 
-- **Frontend**: [React 19](https://react.dev/), [TypeScript](https://www.typescriptlang.org/), [Tailwind CSS v4](https://tailwindcss.com/), [Motion](https://motion.dev/), [Lucide React](https://lucide.dev/), Canvas Confetti
-- **Backend & Server**: [Node.js](https://nodejs.org/), [Express](https://expressjs.com/), [tsx](https://github.com/privatenumber/tsx)
-- **AI Integration**: [Google GenAI SDK](https://www.npmjs.com/package/@google/genai)
-- **Build & Bundling**: [Vite](https://vitejs.dev/), [esbuild](https://esbuild.github.io/)
+1. **Software Development** — Custom software, business management systems, workflow automation, SaaS platforms
+2. **Web Development** — Business websites, web applications, e-commerce, admin dashboards, portals
+3. **Mobile App Development** — Android, iOS, and cross-platform apps
+4. **AI & Automation** — AI-powered apps, intelligent assistants, workflow automation, data-driven solutions
+5. **ERP & CRM Solutions** — CRM pipelines, employee management, inventory, billing, and operations
+6. **UI/UX & Product Design** — UI design, UX research, wireframes, interactive prototypes, product design
+7. **Cloud & DevOps** — Cloud deployment, infrastructure setup, CI/CD, hosting, scalability
+8. **IT Consulting & Maintenance** — System architecture, upgrades, maintenance, bug fixes, performance optimization
 
 ---
 
-## 🚀 Getting Started
+## Application Routes
 
-### Prerequisites
+### Corporate Website
+- `/` — Home (hero, overview, services, tech stack, engineering principles, 7-stage process, portfolio preview, CTA, internship preview)
+- `/services` and `/services/:slug` — Detailed view of all 8 service categories
+- `/portfolio` — Project showcase (reads from `src/data/projects.ts`)
+- `/about` — Vision, mission, engineering philosophy, and quality commitment
+- `/contact` — Start a Project inquiry form (supports `?service=<slug>` pre-selection)
+- `/privacy` and `/terms` — Legal information pages
 
-Ensure you have the following installed on your local environment:
-- **Node.js**: v18.0.0 or higher
-- **npm** or **bun** / **yarn**
+### Internship Portal (`/internships`)
+- `/internships` — Internship program gateway (overview, durations, roadmap, FAQs, apply CTA)
+- `/internships/domains` — Catalog of 30 domain tracks (`src/data/mockData.ts`)
+- `/internships/domains/:id` — Interactive domain detail & task workspace
+- `/internships/certificates` — Certificate verification lookup
+- `/internships/how-it-works` — 4-step experiential learning process
 
-### 1. Installation
+*(Legacy paths `/domains`, `/domains/:id`, `/certificates`, and `/how-it-works` redirect cleanly to `/internships/*`.)*
 
-Clone the repository and install dependencies:
+---
+
+## Tech Stack
+
+- **Frontend**: React 19, TypeScript, Tailwind CSS v4, Motion, Lucide React, Canvas Confetti
+- **Routing**: Zero-dependency History API router (`src/lib/router.tsx`) with SPA rewrites (`vercel.json`)
+- **Backend / Serverless**:
+  - `api/contact.ts` — Vercel serverless function using the Resend HTTP API
+  - `server.ts` — Express server for AI Studio / local Node preview (`/api/health`, `/api/contact`, `/api/ai-review-task`)
+
+---
+
+## Environment Variables
+
+Configure these in `.env` locally (never commit `.env`), in **Vercel Project Settings -> Environment Variables**, or in **AI Studio Secrets**:
+
+| Variable | Required For | Description |
+| :--- | :--- | :--- |
+| `RESEND_API_KEY` | Contact form email delivery | Resend API key used server-side by `/api/contact` |
+| `CONTACT_TO_EMAIL` | Contact form email delivery | Recipient inbox (e.g. `team.axentratechnologies@gmail.com`) |
+| `CONTACT_FROM_EMAIL` | Contact form email delivery | Verified sender address in Resend (e.g. `Axentra Website <noreply@yourdomain.com>`) |
+| `GEMINI_API_KEY` | `/api/ai-review-task` (Express preview) | Server-side Gemini API key (optional; not run on static Vercel builds) |
+
+*Note: If `RESEND_API_KEY` is not configured, `/contact` gracefully falls back to a prefilled `mailto:` draft.*
+
+---
+
+## Local Development
 
 ```bash
-git clone https://github.com/your-org/axentra-technologies.git
-cd axentra-technologies
 npm install
-```
-
-### 2. Environment Setup
-
-Create a `.env` file in the root directory (or copy from `.env.example`):
-
-```bash
-cp .env.example .env
-```
-
-Add your Gemini API key:
-
-```env
-GEMINI_API_KEY=your_gemini_api_key_here
-```
-
-### 3. Development Mode
-
-Start the express server with Vite middleware in development mode:
-
-```bash
 npm run dev
 ```
 
-The application will be accessible at `http://localhost:3000`.
+The app runs on `http://localhost:3000`.
 
----
-
-## 📦 Build & Production Deployment
-
-To compile client assets with Vite and bundle the server using `esbuild`:
+### Lint & Build Verification
 
 ```bash
-# Build the application
+npm run lint
 npm run build
-
-# Start the compiled production server
-npm run start
 ```
 
 ---
 
-## 📂 Project Structure
+## Vercel Deployment Steps
+
+1. Push your repository to GitHub and import it in Vercel.
+2. **Framework Preset**: Vite
+3. **Build Command**: `vite build` (or `npm run build`; Vercel serves static `dist/` + serverless `api/contact.ts`)
+4. **Output Directory**: `dist`
+5. Add `RESEND_API_KEY`, `CONTACT_TO_EMAIL`, and `CONTACT_FROM_EMAIL` in Vercel Environment Variables.
+6. `vercel.json` is already included so client-side routes (`/services`, `/internships/domains`, etc.) resolve cleanly on refresh.
+
+---
+
+## Project Structure
 
 ```text
+├── api/
+│   └── contact.ts             # Vercel serverless endpoint (Resend HTTP API)
 ├── src/
-│   ├── components/            # UI Components
-│   │   ├── AboutSection.tsx   # About & Mission details
-│   │   ├── CertificateSection.tsx # Verifiable certificates search & modal
-│   │   ├── CompanyMarquee.tsx # Trusted technology partners marquee
-│   │   ├── DomainDetailPage.tsx # Interactive domain track workspace & task submission
-│   │   ├── DomainGrid.tsx     # Domain track listing & duration selection
-│   │   ├── Footer.tsx         # Footer links & copyright
-│   │   ├── Header.tsx         # Navigation header & brand identity
-│   │   ├── Hero.tsx           # Hero section with animated words
-│   │   ├── Preloader.tsx      # Smooth initial page loader
-│   │   └── ProcessSteps.tsx   # Step-by-step internship workflow
-│   ├── data/                  # Static datasets & track definitions
-│   ├── lib/                   # Utility helpers & API proxies
-│   ├── types.ts               # Core TypeScript definitions & interfaces
-│   ├── App.tsx                # Main Application component & routing state
-│   ├── main.tsx               # Client entry point
-│   └── index.css              # Global styles & Tailwind v4 directive
-├── server.ts                  # Express server & Gemini API routes
-├── metadata.json              # App configuration metadata
-├── package.json               # Dependencies & scripts
-└── vite.config.ts             # Vite build configuration
+│   ├── components/
+│   │   ├── ui/                # Corporate primitives (Button, Container, Section, Reveal, ServiceCard, SectionHeading)
+│   │   ├── CorporateHeader.tsx
+│   │   ├── CorporateFooter.tsx
+│   │   ├── InternshipWorkspaceLayout.tsx
+│   │   ├── PageMeta.tsx
+│   │   └── ...                # Preserved internship components (DomainGrid, DomainDetailPage, CertificateSection, etc.)
+│   ├── data/
+│   │   ├── company.ts         # Verified company contact & social constants
+│   │   ├── services.ts        # 8 IT service definitions
+│   │   ├── projects.ts        # Typed portfolio items (empty placeholder ready for real projects)
+│   │   ├── team.ts            # Typed team profiles (hidden while empty)
+│   │   └── mockData.ts        # 30 internship domain tracks, tasks & certificates
+│   ├── lib/
+│   │   ├── router.tsx         # History API router & Link component
+│   │   └── storage.ts         # Browser localStorage persistence for internship progress
+│   ├── pages/                 # HomePage, ServicesPage, PortfolioPage, AboutPage, ContactPage, InternshipsLandingPage, LegalPage
+│   ├── App.tsx
+│   └── index.css              # Global Tailwind v4 + isolated .corp-theme tokens
+├── server.ts                  # Express dev/preview server
+└── vercel.json                # SPA fallback rewrites
 ```
-
----
-
-## 📜 NPM Scripts
-
-| Script | Command | Description |
-| :--- | :--- | :--- |
-| `npm run dev` | `tsx server.ts` | Runs the server and Vite dev server on port 3000 |
-| `npm run build` | `vite build && esbuild server.ts ...` | Compiles front-end assets and bundles `server.ts` to `dist/server.cjs` |
-| `npm run start` | `node dist/server.cjs` | Launches the production bundled server |
-| `npm run lint` | `tsc --noEmit` | Runs TypeScript type checker |
-| `npm run clean` | `rm -rf dist server.js` | Cleans build artifacts |
-
----
-
-## 🛡️ License
-
-This project is proprietary software under Axentra Technologies. All rights reserved.
