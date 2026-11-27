@@ -13,6 +13,7 @@ import { Button } from '../components/ui/Button';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Reveal } from '../components/ui/Reveal';
 import { ServiceCard } from '../components/ui/ServiceCard';
+import { TechGrid } from '../components/tech/TechGrid';
 import { Link } from '../lib/router';
 
 const MARQUEE_TECH = [
@@ -30,33 +31,6 @@ const MARQUEE_TECH = [
   'Machine Learning',
   'Figma',
   'Tailwind CSS',
-];
-
-const TECH_GROUPS: { category: string; items: string[] }[] = [
-  {
-    category: 'Frontend',
-    items: ['React', 'TypeScript', 'JavaScript', 'Tailwind CSS', 'HTML5 / CSS3'],
-  },
-  {
-    category: 'Backend',
-    items: ['Node.js', 'Express', 'Java', 'Python', '.NET Core'],
-  },
-  {
-    category: 'Mobile',
-    items: ['Flutter', 'React Native', 'Android', 'iOS'],
-  },
-  {
-    category: 'Database',
-    items: ['PostgreSQL', 'MongoDB', 'MySQL', 'SQL Server'],
-  },
-  {
-    category: 'AI & ML',
-    items: ['Python', 'Machine Learning', 'AI Automation', 'Data Analytics'],
-  },
-  {
-    category: 'Cloud & DevOps',
-    items: ['AWS', 'Google Cloud', 'Docker', 'CI/CD', 'Linux'],
-  },
 ];
 
 const WHY_CHOOSE_ITEMS = [
@@ -324,37 +298,10 @@ export const HomePage: React.FC = () => {
             </div>
           </Reveal>
 
-          {/* Categorized Competency Grid */}
-          <div className="mt-10 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {TECH_GROUPS.map((group, idx) => (
-              <Reveal key={group.category} delay={idx * 0.04}>
-                <div className="rounded-[24px] bg-white border border-black/[0.08] p-7 h-full">
-                  <h3 className="text-[17px] font-semibold tracking-[-0.01em] text-[#1d1d1f] pb-3 mb-4 border-b border-black/[0.06]">
-                    {group.category}
-                  </h3>
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-3">
-                    {group.items.map((techName) => {
-                      const tech = getTechLogo(techName);
-                      return (
-                        <li
-                          key={techName}
-                          className="flex items-center gap-2.5 text-[14px] text-[#1d1d1f]"
-                        >
-                          <span
-                            className={`w-7 h-7 rounded-lg border flex items-center justify-center shrink-0 ${tech.bgClass}`}
-                            aria-hidden="true"
-                          >
-                            {tech.icon}
-                          </span>
-                          <span className="truncate">{techName}</span>
-                        </li>
-                      );
-                    })}
-                  </ul>
-                </div>
-              </Reveal>
-            ))}
-          </div>
+          {/* Static Core Technical Competencies Grid */}
+          <Reveal delay={0.08} className="mt-12">
+            <TechGrid />
+          </Reveal>
         </Container>
       </Section>
 
