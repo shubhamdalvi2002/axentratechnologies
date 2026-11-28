@@ -392,13 +392,13 @@ export const HomePage: React.FC = () => {
       </Section>
 
       {/* 7. Portfolio Preview */}
-      <Section variant="white">
+      <Section variant="white" id="portfolio">
         <Container>
           <Reveal>
             <SectionHeading
-              eyebrow="Selected Work"
-              title="Portfolio & Case Studies"
-              subtitle="A curated look at software products, platforms, and digital transformations."
+              eyebrow="Our Work"
+              title="Portfolio & Real Client Builds"
+              subtitle="A direct look at completed business software engineered by Axentra Technologies."
             />
           </Reveal>
 
@@ -412,9 +412,7 @@ export const HomePage: React.FC = () => {
                   Our project showcase is being prepared
                 </h3>
                 <p className="mt-3 text-[16px] leading-[1.6] text-[#6e6e73] max-w-xl mx-auto">
-                  We are compiling detailed walkthroughs of our software engineering work. Tell us
-                  about your idea and we will walk you through relevant capabilities for your
-                  industry.
+                  We are compiling detailed walkthroughs of our software engineering work.
                 </p>
                 <div className="mt-7 flex flex-wrap items-center justify-center gap-4">
                   <Button to="/contact" variant="primary">
@@ -427,31 +425,123 @@ export const HomePage: React.FC = () => {
               </div>
             </Reveal>
           ) : (
-            <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-              {PORTFOLIO_PROJECTS.slice(0, 3).map((project) => (
+            <div className="mt-14 space-y-8">
+              {PORTFOLIO_PROJECTS.map((project) => {
+                const highlightIds = new Set([
+                  'fcs-admin-new-sale',
+                  'fcs-admin-reports',
+                  'fcs-shop-dashboard',
+                ]);
+                const selectedThumbs = project.screenshots.filter((s) =>
+                  highlightIds.has(s.id)
+                );
+                const previewThumbs =
+                  selectedThumbs.length === 3
+                    ? selectedThumbs
+                    : project.screenshots.slice(1, 4);
+
+                return (
+                  <Reveal key={project.id} delay={0.05}>
+                    <div className="rounded-[28px] bg-[#f5f5f7] border border-black/[0.08] p-6 sm:p-10">
+                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                        <div className="lg:col-span-5 space-y-5">
+                          <div className="text-[13px] text-[#6e6e73]">
+                            <span className="font-medium text-[#0066cc]">
+                              {project.category}
+                            </span>
+                            <span aria-hidden="true"> · </span>
+                            <span>{project.screenshots.length} Screens</span>
+                          </div>
+
+                          <h3 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.15] text-[#1d1d1f]">
+                            {project.title}
+                          </h3>
+
+                          <p className="text-[15.5px] leading-[1.6] text-[#6e6e73]">
+                            {project.summary}
+                          </p>
+
+                          <div className="flex flex-wrap gap-2 pt-1">
+                            {project.modules.map((mod) => (
+                              <span
+                                key={mod}
+                                className="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12.5px] font-medium text-[#1d1d1f]"
+                              >
+                                {mod}
+                              </span>
+                            ))}
+                          </div>
+
+                          <div className="pt-2 flex flex-wrap items-center gap-4">
+                            <Button to="/portfolio" variant="primary" showChevron>
+                              Explore Full Gallery ({project.screenshots.length} Screens)
+                            </Button>
+                            <Button to="/contact" variant="link">
+                              Discuss a Similar Build
+                            </Button>
+                          </div>
+                        </div>
+
+                        <div className="lg:col-span-7 space-y-3">
+                          <Link
+                            to="/portfolio"
+                            aria-label={`Open ${project.title} portfolio gallery`}
+                            className="group block rounded-[20px] overflow-hidden border border-black/[0.08] bg-[#f8f6f2] shadow-[0_6px_28px_rgba(0,0,0,0.05)]"
+                          >
+                            <div className="aspect-[1680/815] overflow-hidden">
+                              <img
+                                src={project.coverImage}
+                                alt={`${project.title} main dashboard interface`}
+                                width={1680}
+                                height={815}
+                                loading="lazy"
+                                decoding="async"
+                                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                              />
+                            </div>
+                          </Link>
+
+                          <div className="grid grid-cols-3 gap-3">
+                            {previewThumbs.map((shot) => (
+                              <Link
+                                key={shot.id}
+                                to="/portfolio"
+                                aria-label={`View ${shot.title} in ${project.title} gallery`}
+                                className="group rounded-[14px] overflow-hidden border border-black/[0.08] bg-white hover:border-black/20 transition-colors"
+                              >
+                                <div className="aspect-[1680/815] bg-[#f8f6f2] overflow-hidden">
+                                  <img
+                                    src={shot.src}
+                                    alt={shot.alt}
+                                    width={shot.width}
+                                    height={shot.height}
+                                    loading="lazy"
+                                    decoding="async"
+                                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                                  />
+                                </div>
+                                <p className="px-2.5 py-1.5 text-[11.5px] font-medium text-[#1d1d1f] truncate border-t border-black/[0.05]">
+                                  {shot.title}
+                                </p>
+                              </Link>
+                            ))}
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </Reveal>
+                );
+              })}
+
+              <div className="text-center pt-2">
                 <Link
-                  key={project.id}
                   to="/portfolio"
-                  className="rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] p-7 hover:scale-[1.015] transition-transform duration-300 flex flex-col justify-between"
+                  className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline"
                 >
-                  <div>
-                    <p className="text-[12px] text-[#6e6e73] mb-2">
-                      {project.category}
-                      {project.year ? ` · ${project.year}` : ''}
-                    </p>
-                    <h3 className="text-[20px] font-semibold text-[#1d1d1f] mb-2">
-                      {project.title}
-                    </h3>
-                    <p className="text-[15px] text-[#6e6e73] leading-[1.55]">
-                      {project.summary}
-                    </p>
-                  </div>
-                  <div className="mt-5 pt-4 border-t border-black/[0.06] text-[14px] text-[#0066cc] inline-flex items-center gap-1">
-                    <span>View details</span>
-                    <ArrowRight className="w-4 h-4" aria-hidden="true" />
-                  </div>
+                  <span>Inspect all Admin & Shop Counter screens</span>
+                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
                 </Link>
-              ))}
+              </div>
             </div>
           )}
         </Container>
