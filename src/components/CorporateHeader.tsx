@@ -1,8 +1,9 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, motion, useScroll, useMotionValueEvent } from 'motion/react';
 import { CompanyLogo } from './CompanyLogo';
 import { Link, useRouter } from '../lib/router';
+import { ScrollProgressBar } from './motion/MotionPrimitives';
 
 interface NavLinkItem {
   to: string;
@@ -22,6 +23,12 @@ const NAV_ITEMS: NavLinkItem[] = [
 export const CorporateHeader: React.FC = () => {
   const { pathname } = useRouter();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { scrollY } = useScroll();
+
+  useMotionValueEvent(scrollY, 'change', (latest) => {
+    setScrolled(latest > 16);
+  });
 
   useEffect(() => {
     setMobileMenuOpen(false);
@@ -50,9 +57,14 @@ export const CorporateHeader: React.FC = () => {
       <motion.header
         initial={{ opacity: 0, y: -12 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
-        className="sticky top-0 z-50 h-12 w-full bg-white/80 backdrop-blur-md border-b border-black/[0.08]"
+        transition={{ duration: 0.45, ease: [0.16, 1, 0.3, 1] }}
+        className={`sticky top-0 z-50 h-12 w-full backdrop-blur-xl border-b transition-[background-color,box-shadow,border-color] duration-300 ${
+          scrolled
+            ? 'bg-white/92 border-black/[0.1] shadow-[0_4px_20px_rgba(0,0,0,0.04)]'
+            : 'bg-white/75 border-black/[0.06]'
+        }`}
       >
+        <ScrollProgressBar />
         <nav
           aria-label="Primary navigation"
           className="max-w-[1120px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-8"

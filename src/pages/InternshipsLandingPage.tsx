@@ -14,7 +14,8 @@ import { Container } from '../components/ui/Container';
 import { Section } from '../components/ui/Section';
 import { SectionHeading } from '../components/ui/SectionHeading';
 import { Button } from '../components/ui/Button';
-import { Reveal } from '../components/ui/Reveal';
+import { Reveal, RevealGroup, RevealItem } from '../components/ui/Reveal';
+import { WordReveal, SpotlightCard } from '../components/motion/MotionPrimitives';
 import { Link } from '../lib/router';
 
 const DURATIONS = [
@@ -106,13 +107,16 @@ export const InternshipsLandingPage: React.FC = () => {
               </p>
             </Reveal>
 
-            <Reveal direction="up" immediate delay={0.1} distance={18}>
-              <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-[#1d1d1f] [text-wrap:balance]">
-                Virtual internships built around real engineering tasks.
-              </h1>
-            </Reveal>
+            <WordReveal
+              text="Virtual internships built around real engineering tasks."
+              as="h1"
+              immediate
+              delay={0.08}
+              stagger={0.045}
+              className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-[#1d1d1f] [text-wrap:balance]"
+            />
 
-            <Reveal direction="fade" immediate delay={0.18}>
+            <Reveal direction="up" immediate delay={0.24} distance={14}>
               <p className="text-[18px] leading-[1.55] text-[#6e6e73] max-w-2xl mx-auto">
                 Designed for engineering and technology students ready to practice real-world
                 deliverables, structured submissions, and verifiable credentials.
@@ -120,7 +124,7 @@ export const InternshipsLandingPage: React.FC = () => {
             </Reveal>
 
             <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
-              <Reveal direction="up" immediate delay={0.24}>
+              <Reveal direction="up" immediate delay={0.3}>
                 <Button
                   href={COMPANY.internshipFormUrl}
                   target="_blank"
@@ -131,7 +135,7 @@ export const InternshipsLandingPage: React.FC = () => {
                   Apply Now (3 & 6 Months)
                 </Button>
               </Reveal>
-              <Reveal direction="up" immediate delay={0.3}>
+              <Reveal direction="up" immediate delay={0.36}>
                 <Button to="/internships/domains" variant="link" size="lg">
                   Browse Domain Tracks
                 </Button>
@@ -152,59 +156,64 @@ export const InternshipsLandingPage: React.FC = () => {
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {DURATIONS.map((plan, idx) => (
-              <Reveal key={plan.duration} direction="up" delay={idx * 0.06}>
-                <div
-                  className={`rounded-[24px] p-7 border h-full flex flex-col justify-between transition-all duration-300 ${
-                    plan.active
-                      ? 'bg-white border-black/[0.1] hover:border-black/[0.18] shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] hover:-translate-y-1'
-                      : 'bg-white/60 border-black/[0.06] opacity-75'
-                  }`}
-                >
-                  <div>
-                    <div className="flex items-center justify-between gap-2 text-[12px] text-[#6e6e73] mb-3">
-                      <span>{plan.label}</span>
-                      <span
-                        className={`font-medium ${
-                          plan.active ? 'text-[#0066cc]' : 'text-[#6e6e73]'
-                        }`}
-                      >
-                        {plan.status}
-                      </span>
-                    </div>
-                    <h3 className="text-[22px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
-                      {plan.duration}
-                    </h3>
-                    <p className="mt-2.5 text-[14px] leading-[1.55] text-[#6e6e73]">
-                      {plan.description}
-                    </p>
-                  </div>
+          <RevealGroup stagger={0.06} className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {DURATIONS.map((plan) => (
+              <RevealItem key={plan.duration} direction="up" className="h-full">
+                {plan.active ? (
+                  <SpotlightCard className="rounded-[24px] h-full">
+                    <div className="relative z-10 rounded-[24px] p-7 border bg-white border-black/[0.1] hover:border-[#0071e3]/30 shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.08)] hover:-translate-y-1 transition-all duration-300 h-full flex flex-col justify-between">
+                      <div>
+                        <div className="flex items-center justify-between gap-2 text-[12px] text-[#6e6e73] mb-3">
+                          <span>{plan.label}</span>
+                          <span className="font-medium text-[#0066cc]">{plan.status}</span>
+                        </div>
+                        <h3 className="text-[22px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                          {plan.duration}
+                        </h3>
+                        <p className="mt-2.5 text-[14px] leading-[1.55] text-[#6e6e73]">
+                          {plan.description}
+                        </p>
+                      </div>
 
-                  <div className="mt-6 pt-4 border-t border-black/[0.06]">
-                    {plan.active ? (
-                      <a
-                        href={COMPANY.internshipFormUrl}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline"
-                      >
-                        <span>Apply via Form</span>
-                        <ExternalLink
-                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
-                          aria-hidden="true"
-                        />
-                      </a>
-                    ) : (
-                      <span className="text-[13px] text-[#6e6e73]">
-                        Temporarily paused
-                      </span>
-                    )}
+                      <div className="mt-6 pt-4 border-t border-black/[0.06]">
+                        <a
+                          href={COMPANY.internshipFormUrl}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline"
+                        >
+                          <span>Apply via Form</span>
+                          <ExternalLink
+                            className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                            aria-hidden="true"
+                          />
+                        </a>
+                      </div>
+                    </div>
+                  </SpotlightCard>
+                ) : (
+                  <div className="rounded-[24px] p-7 border h-full flex flex-col justify-between bg-white/60 border-black/[0.06] opacity-75">
+                    <div>
+                      <div className="flex items-center justify-between gap-2 text-[12px] text-[#6e6e73] mb-3">
+                        <span>{plan.label}</span>
+                        <span className="font-medium text-[#6e6e73]">{plan.status}</span>
+                      </div>
+                      <h3 className="text-[22px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                        {plan.duration}
+                      </h3>
+                      <p className="mt-2.5 text-[14px] leading-[1.55] text-[#6e6e73]">
+                        {plan.description}
+                      </p>
+                    </div>
+
+                    <div className="mt-6 pt-4 border-t border-black/[0.06]">
+                      <span className="text-[13px] text-[#6e6e73]">Temporarily paused</span>
+                    </div>
                   </div>
-                </div>
-              </Reveal>
+                )}
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </Container>
       </Section>
 
@@ -219,26 +228,28 @@ export const InternshipsLandingPage: React.FC = () => {
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-            {featuredDomains.map((domain, idx) => (
-              <Reveal key={domain.id} direction="up" delay={idx * 0.04}>
-                <Link
-                  to={`/internships/domains/${domain.id}`}
-                  className="block rounded-[20px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.16] hover:bg-white hover:shadow-[0_10px_28px_rgba(0,0,0,0.05)] hover:-translate-y-1 p-6 transition-all duration-300 h-full"
-                >
-                  <p className="text-[12px] text-[#6e6e73] mb-2">
-                    {domain.category} · {domain.totalTasks} tasks
-                  </p>
-                  <h3 className="text-[17px] font-semibold text-[#1d1d1f] mb-1.5">
-                    {domain.title}
-                  </h3>
-                  <p className="text-[13.5px] leading-[1.5] text-[#6e6e73] line-clamp-2">
-                    {domain.desc}
-                  </p>
-                </Link>
-              </Reveal>
+          <RevealGroup stagger={0.045} className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+            {featuredDomains.map((domain) => (
+              <RevealItem key={domain.id} direction="up" className="h-full">
+                <SpotlightCard className="rounded-[20px] h-full">
+                  <Link
+                    to={`/internships/domains/${domain.id}`}
+                    className="relative z-10 block rounded-[20px] bg-[#f5f5f7] border border-black/[0.08] hover:border-[#0071e3]/25 hover:bg-white hover:shadow-[0_12px_32px_rgba(0,0,0,0.06)] hover:-translate-y-1 p-6 transition-all duration-300 h-full"
+                  >
+                    <p className="text-[12px] text-[#6e6e73] mb-2">
+                      {domain.category} · {domain.totalTasks} tasks
+                    </p>
+                    <h3 className="text-[17px] font-semibold text-[#1d1d1f] mb-1.5">
+                      {domain.title}
+                    </h3>
+                    <p className="text-[13.5px] leading-[1.5] text-[#6e6e73] line-clamp-2">
+                      {domain.desc}
+                    </p>
+                  </Link>
+                </SpotlightCard>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
 
           <Reveal direction="up" delay={0.12} className="mt-10 text-center">
             <Button to="/internships/domains" variant="primary" showChevron>
@@ -259,19 +270,21 @@ export const InternshipsLandingPage: React.FC = () => {
             />
           </Reveal>
 
-          <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-            {HOW_IT_WORKS_STEPS.map((step, idx) => (
-              <Reveal key={step.num} direction="up" delay={idx * 0.06}>
-                <div className="rounded-[22px] bg-white border border-black/[0.08] hover:border-black/[0.15] hover:shadow-[0_10px_28px_rgba(0,0,0,0.05)] hover:-translate-y-1 transition-all duration-300 p-7 h-full space-y-2.5">
-                  <span className="text-[12px] font-medium text-[#0071e3] tabular-nums">
-                    {step.num}
-                  </span>
-                  <h3 className="text-[18px] font-semibold text-[#1d1d1f]">{step.title}</h3>
-                  <p className="text-[14px] leading-[1.55] text-[#6e6e73]">{step.desc}</p>
-                </div>
-              </Reveal>
+          <RevealGroup stagger={0.06} className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            {HOW_IT_WORKS_STEPS.map((step) => (
+              <RevealItem key={step.num} direction="up" className="h-full">
+                <SpotlightCard className="rounded-[22px] h-full">
+                  <div className="relative z-10 rounded-[22px] bg-white border border-black/[0.08] hover:border-[#0071e3]/25 hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] hover:-translate-y-1 transition-all duration-300 p-7 h-full space-y-2.5">
+                    <span className="text-[12px] font-medium text-[#0071e3] tabular-nums">
+                      {step.num}
+                    </span>
+                    <h3 className="text-[18px] font-semibold text-[#1d1d1f]">{step.title}</h3>
+                    <p className="text-[14px] leading-[1.55] text-[#6e6e73]">{step.desc}</p>
+                  </div>
+                </SpotlightCard>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
 
           <Reveal direction="fade" delay={0.1} className="mt-8 text-center">
             <Button to="/internships/how-it-works" variant="link">
@@ -284,79 +297,85 @@ export const InternshipsLandingPage: React.FC = () => {
       {/* Tasks, AI-assisted Feedback & Certificates */}
       <Section variant="white">
         <Container>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Reveal direction="left">
-              <div className="group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.15] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-all duration-300 p-8 h-full space-y-3">
-                <Code2
-                  className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
-                <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
-                  Tasks & Submissions
-                </h3>
-                <p className="text-[14.5px] leading-[1.6] text-[#6e6e73]">
-                  Each domain track outlines sequential engineering tasks with starter guidance and
-                  requirement checklists. Track your completed work directly in the workspace.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    to="/internships/domains"
-                    className="group/link text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Open domain workspace</span>
-                    <ArrowRight
-                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
+          <RevealGroup stagger={0.08} className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <RevealItem direction="up" className="h-full">
+              <SpotlightCard className="rounded-[24px] h-full">
+                <div className="relative z-10 group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-[#0071e3]/25 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)] transition-all duration-300 p-8 h-full space-y-3">
+                  <Code2
+                    className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
+                    Tasks & Submissions
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.6] text-[#6e6e73]">
+                    Each domain track outlines sequential engineering tasks with starter guidance and
+                    requirement checklists. Track your completed work directly in the workspace.
+                  </p>
+                  <div className="pt-2">
+                    <Link
+                      to="/internships/domains"
+                      className="group/link text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Open domain workspace</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
+              </SpotlightCard>
+            </RevealItem>
 
-            <Reveal direction="up" delay={0.08}>
-              <div className="group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.15] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-all duration-300 p-8 h-full space-y-3">
-                <Sparkles
-                  className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
-                <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
-                  AI-Assisted Feedback
-                </h3>
-                <p className="text-[14.5px] leading-[1.6] text-[#6e6e73]">
-                  Submitted solutions can receive AI-assisted feedback highlighting code structure,
-                  strengths, and areas to improve as you iterate through each assignment.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal direction="right" delay={0.14}>
-              <div className="group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.15] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-all duration-300 p-8 h-full space-y-3">
-                <Award
-                  className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
-                  aria-hidden="true"
-                />
-                <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
-                  Certificate Verification
-                </h3>
-                <p className="text-[14.5px] leading-[1.6] text-[#6e6e73]">
-                  Issued certificates include a unique verification code so recruiters and academic
-                  coordinators can confirm completion records online.
-                </p>
-                <div className="pt-2">
-                  <Link
-                    to="/internships/certificates"
-                    className="group/link text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
-                  >
-                    <span>Verify a certificate</span>
-                    <ArrowRight
-                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1"
-                      aria-hidden="true"
-                    />
-                  </Link>
+            <RevealItem direction="up" className="h-full">
+              <SpotlightCard className="rounded-[24px] h-full">
+                <div className="relative z-10 group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-[#0071e3]/25 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)] transition-all duration-300 p-8 h-full space-y-3">
+                  <Sparkles
+                    className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
+                    AI-Assisted Feedback
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.6] text-[#6e6e73]">
+                    Submitted solutions can receive AI-assisted feedback highlighting code structure,
+                    strengths, and areas to improve as you iterate through each assignment.
+                  </p>
                 </div>
-              </div>
-            </Reveal>
-          </div>
+              </SpotlightCard>
+            </RevealItem>
+
+            <RevealItem direction="up" className="h-full">
+              <SpotlightCard className="rounded-[24px] h-full">
+                <div className="relative z-10 group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-[#0071e3]/25 hover:-translate-y-1 hover:shadow-[0_14px_34px_rgba(0,0,0,0.06)] transition-all duration-300 p-8 h-full space-y-3">
+                  <Award
+                    className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                    aria-hidden="true"
+                  />
+                  <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
+                    Certificate Verification
+                  </h3>
+                  <p className="text-[14.5px] leading-[1.6] text-[#6e6e73]">
+                    Issued certificates include a unique verification code so recruiters and academic
+                    coordinators can confirm completion records online.
+                  </p>
+                  <div className="pt-2">
+                    <Link
+                      to="/internships/certificates"
+                      className="group/link text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
+                    >
+                      <span>Verify a certificate</span>
+                      <ArrowRight
+                        className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                </div>
+              </SpotlightCard>
+            </RevealItem>
+          </RevealGroup>
         </Container>
       </Section>
 
@@ -370,16 +389,16 @@ export const InternshipsLandingPage: React.FC = () => {
             />
           </Reveal>
 
-          <div className="mt-10 space-y-4">
-            {FAQS.map((item, idx) => (
-              <Reveal key={item.q} direction="up" delay={idx * 0.06}>
+          <RevealGroup stagger={0.06} className="mt-10 space-y-4">
+            {FAQS.map((item) => (
+              <RevealItem key={item.q} direction="up">
                 <div className="rounded-[20px] bg-white border border-black/[0.08] hover:border-black/[0.14] transition-colors duration-200 p-6 sm:p-7 space-y-2">
                   <h3 className="text-[17px] font-semibold text-[#1d1d1f]">{item.q}</h3>
                   <p className="text-[15px] leading-[1.6] text-[#6e6e73]">{item.a}</p>
                 </div>
-              </Reveal>
+              </RevealItem>
             ))}
-          </div>
+          </RevealGroup>
         </Container>
       </Section>
 

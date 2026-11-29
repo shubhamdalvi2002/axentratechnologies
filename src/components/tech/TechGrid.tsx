@@ -1,6 +1,7 @@
 import React from 'react';
 import { getTechLogo } from '../../utils/getTechLogo';
-import { Reveal } from '../ui/Reveal';
+import { Reveal, RevealGroup, RevealItem } from '../ui/Reveal';
+import { SpotlightCard } from '../motion/MotionPrimitives';
 
 export interface TechCategory {
   category: string;
@@ -71,51 +72,53 @@ export const TechGrid: React.FC<TechGridProps> = ({
         </Reveal>
       )}
 
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+      <RevealGroup className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5" stagger={0.07}>
         {categories.map((group, idx) => {
           const direction =
             idx % 3 === 0 ? 'left' : idx % 3 === 1 ? 'up' : 'right';
 
           return (
-            <Reveal key={group.category} direction={direction} delay={idx * 0.05} className="h-full">
-              <div className="rounded-[24px] bg-white border border-black/[0.08] hover:border-black/[0.16] shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_12px_34px_rgba(0,0,0,0.06)] hover:-translate-y-1 transition-all duration-300 ease-out p-7 h-full flex flex-col justify-between">
-                <div>
-                  <div className="pb-4 mb-5 border-b border-black/[0.06]">
-                    <h4 className="text-[18px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
-                      {group.category}
-                    </h4>
-                    <p className="mt-1 text-[13.5px] leading-[1.5] text-[#6e6e73]">
-                      {group.description}
-                    </p>
-                  </div>
+            <RevealItem key={group.category} direction={direction} className="h-full">
+              <SpotlightCard className="rounded-[24px] h-full">
+                <div className="rounded-[24px] bg-white border border-black/[0.08] hover:border-[#0071e3]/25 shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_16px_38px_rgba(0,0,0,0.07)] hover:-translate-y-1 transition-all duration-300 ease-out p-7 h-full flex flex-col justify-between relative overflow-hidden">
+                  <div className="relative z-10">
+                    <div className="pb-4 mb-5 border-b border-black/[0.06]">
+                      <h4 className="text-[18px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
+                        {group.category}
+                      </h4>
+                      <p className="mt-1 text-[13.5px] leading-[1.5] text-[#6e6e73]">
+                        {group.description}
+                      </p>
+                    </div>
 
-                  <ul className="grid grid-cols-2 gap-x-4 gap-y-3.5">
-                    {group.items.map((techName) => {
-                      const tech = getTechLogo(techName);
-                      return (
-                        <li
-                          key={`${group.category}-${techName}`}
-                          className="group/item flex items-center gap-2.5 text-[14px] font-medium text-[#1d1d1f]"
-                        >
-                          <span
-                            className="w-8 h-8 rounded-xl bg-[#f5f5f7] border border-black/[0.06] flex items-center justify-center shrink-0 transition-transform duration-200 group-hover/item:scale-110 group-hover/item:border-black/[0.14]"
-                            aria-hidden="true"
+                    <ul className="grid grid-cols-2 gap-x-4 gap-y-3.5">
+                      {group.items.map((techName) => {
+                        const tech = getTechLogo(techName);
+                        return (
+                          <li
+                            key={`${group.category}-${techName}`}
+                            className="group/item flex items-center gap-2.5 text-[14px] font-medium text-[#1d1d1f]"
                           >
-                            {tech.icon}
-                          </span>
-                          <span className="truncate transition-colors duration-150 group-hover/item:text-[#0066cc]">
-                            {techName}
-                          </span>
-                        </li>
-                      );
-                    })}
-                  </ul>
+                            <span
+                              className="w-8 h-8 rounded-xl bg-[#f5f5f7] border border-black/[0.06] flex items-center justify-center shrink-0 transition-all duration-200 group-hover/item:scale-110 group-hover/item:-rotate-3 group-hover/item:border-[#0071e3]/30 group-hover/item:bg-white group-hover/item:shadow-xs"
+                              aria-hidden="true"
+                            >
+                              {tech.icon}
+                            </span>
+                            <span className="truncate transition-colors duration-150 group-hover/item:text-[#0066cc]">
+                              {techName}
+                            </span>
+                          </li>
+                        );
+                      })}
+                    </ul>
+                  </div>
                 </div>
-              </div>
-            </Reveal>
+              </SpotlightCard>
+            </RevealItem>
           );
         })}
-      </div>
+      </RevealGroup>
     </div>
   );
 };

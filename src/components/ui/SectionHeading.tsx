@@ -1,4 +1,5 @@
 import React from 'react';
+import { WordReveal } from '../motion/MotionPrimitives';
 
 interface SectionHeadingProps {
   eyebrow?: string;
@@ -7,6 +8,8 @@ interface SectionHeadingProps {
   align?: 'center' | 'left';
   dark?: boolean;
   as?: 'h1' | 'h2' | 'h3';
+  wordReveal?: boolean;
+  immediate?: boolean;
   className?: string;
 }
 
@@ -17,6 +20,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
   align = 'center',
   dark = false,
   as: Tag = 'h2',
+  wordReveal = false,
+  immediate = false,
   className = '',
 }) => {
   const alignClass = align === 'center' ? 'text-center mx-auto items-center' : 'text-left items-start';
@@ -29,6 +34,8 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
       ? 'text-[clamp(2.5rem,5.5vw,5rem)] leading-[1.05] tracking-[-0.03em]'
       : 'text-[clamp(2rem,4vw,3.25rem)] leading-[1.08] tracking-[-0.025em]';
 
+  const titleClasses = `font-semibold ${headingSize} ${titleColor} [text-wrap:balance]`;
+
   return (
     <div className={`flex flex-col max-w-3xl ${alignClass} ${className}`}>
       {eyebrow && (
@@ -36,9 +43,11 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
           {eyebrow}
         </p>
       )}
-      <Tag className={`font-semibold ${headingSize} ${titleColor} [text-wrap:balance]`}>
-        {title}
-      </Tag>
+      {wordReveal ? (
+        <WordReveal text={title} as={Tag} immediate={immediate} className={titleClasses} />
+      ) : (
+        <Tag className={titleClasses}>{title}</Tag>
+      )}
       {subtitle && (
         <p className={`mt-4 text-[17px] md:text-[19px] leading-[1.5] font-normal max-w-2xl ${subColor}`}>
           {subtitle}
@@ -47,3 +56,4 @@ export const SectionHeading: React.FC<SectionHeadingProps> = ({
     </div>
   );
 };
+
