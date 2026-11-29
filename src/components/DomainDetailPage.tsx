@@ -8,22 +8,16 @@ import {
   Clock,
   Award,
   BookOpen,
-  Send,
   Code2,
-  ChevronRight,
-  Share2,
-  Check,
-  Star,
   Users,
   ShieldCheck,
   HelpCircle,
   Sparkles,
   FileText,
-  ExternalLink,
   Laptop,
-  Calendar
+  Calendar,
 } from 'lucide-react';
-import { motion, AnimatePresence } from 'motion/react';
+import { motion } from 'motion/react';
 
 interface DomainDetailPageProps {
   domain: DomainTrack;
@@ -44,11 +38,6 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
 }) => {
   const [activeTab, setActiveTab] = useState<'overview' | 'tasks' | 'certificate' | 'faqs'>('overview');
   const [selectedDuration, setSelectedDuration] = useState<'4 Weeks' | '6 Weeks' | '3 Months' | '6 Months' | null>(null);
-  const [selectedTask, setSelectedTask] = useState<TaskItem | null>(null);
-  const [submissionCode, setSubmissionCode] = useState('');
-  const [submissionNotes, setSubmissionNotes] = useState('');
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submittedTasks, setSubmittedTasks] = useState<Record<string, boolean>>({});
 
   // Filter tasks for this domain
   const domainTasks = tasks.filter((t) => t.domainId === domain.id);
@@ -137,29 +126,6 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
     },
   ];
 
-  const handleShare = () => {
-    navigator.clipboard?.writeText(window.location.href);
-    onToast('Track link copied to clipboard!');
-  };
-
-  const handleTaskSubmit = (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!submissionCode.trim()) {
-      onToast('Please enter your submission link or code repo before submitting.');
-      return;
-    }
-    setIsSubmitting(true);
-    setTimeout(() => {
-      if (selectedTask) {
-        setSubmittedTasks((prev) => ({ ...prev, [selectedTask.id]: true }));
-      }
-      setIsSubmitting(false);
-      setSelectedTask(null);
-      setSubmissionCode('');
-      setSubmissionNotes('');
-      onToast('Task submitted successfully! Our automated evaluator and mentor team will review it.');
-    }, 1000);
-  };
 
   const getDifficultyColor = (diff: TaskDifficulty) => {
     switch (diff) {
@@ -387,6 +353,7 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
             <img
               src={getDomainImage(domain.id)}
               alt={domain.title}
+              decoding="async"
               className="w-full h-full object-cover opacity-80"
               referrerPolicy="no-referrer"
             />
@@ -892,9 +859,7 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
               </div>
 
               <div className="space-y-3.5">
-                {displayTasks.map((task, idx) => {
-                  const isSubmitted = submittedTasks[task.id];
-                  return (
+                {displayTasks.map((task, idx) => (
                     <motion.div
                       key={task.id}
                       initial={{ opacity: 0, y: 15 }}
@@ -910,11 +875,6 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                           <span className={`px-2.5 py-0.5 rounded-md border text-[11px] font-semibold ${getDifficultyColor(task.difficulty)}`}>
                             {task.difficulty}
                           </span>
-                          {isSubmitted && (
-                            <span className="px-2.5 py-0.5 rounded-md bg-emerald-100 text-emerald-800 text-[11px] font-bold flex items-center gap-1">
-                              <CheckCircle2 className="w-3.5 h-3.5" /> Submitted
-                            </span>
-                          )}
                         </div>
 
                         <div className="flex items-center gap-3 text-xs text-slate-500 font-medium">
@@ -949,8 +909,7 @@ export const DomainDetailPage: React.FC<DomainDetailPageProps> = ({
                         </div>
                       )}
                     </motion.div>
-                  );
-                })}
+                ))}
               </div>
             </motion.div>
           )}

@@ -47,13 +47,13 @@ export const Button: React.FC<ButtonProps> = ({
 
   const variantClasses = {
     primary:
-      'rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium transition-colors duration-200 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+      'group rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white font-medium shadow-[0_2px_10px_rgba(0,113,227,0.18)] hover:shadow-[0_6px_20px_rgba(0,113,227,0.28)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-out inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0',
     secondary:
-      'rounded-full border border-[#0071e3] text-[#0066cc] hover:bg-[#0071e3] hover:text-white font-medium transition-colors duration-200 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+      'group rounded-full border border-[#0071e3] text-[#0066cc] hover:bg-[#0071e3] hover:text-white font-medium hover:shadow-[0_4px_16px_rgba(0,113,227,0.18)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-out inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
     dark:
-      'rounded-full bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] font-medium transition-colors duration-200 inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
+      'group rounded-full bg-white text-[#1d1d1f] hover:bg-[#f5f5f7] font-medium shadow-[0_2px_10px_rgba(0,0,0,0.15)] hover:shadow-[0_6px_20px_rgba(255,255,255,0.18)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 ease-out inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0 cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed',
     link:
-      'text-[#0066cc] hover:underline font-normal transition-colors duration-150 inline-flex items-center gap-0.5 whitespace-nowrap shrink-0 cursor-pointer',
+      'group text-[#0066cc] hover:underline font-normal transition-colors duration-150 inline-flex items-center gap-0.5 whitespace-nowrap shrink-0 cursor-pointer',
   }[variant];
 
   const combined = `${variantClasses} ${sizeClasses} ${className}`;
@@ -61,7 +61,10 @@ export const Button: React.FC<ButtonProps> = ({
     <>
       <span>{children}</span>
       {(showChevron || variant === 'link') && (
-        <ChevronRight className="w-4 h-4 stroke-[1.75] shrink-0" aria-hidden="true" />
+        <ChevronRight
+          className="w-4 h-4 stroke-[1.75] shrink-0 transition-transform duration-200 ease-out group-hover:translate-x-1"
+          aria-hidden="true"
+        />
       )}
     </>
   );

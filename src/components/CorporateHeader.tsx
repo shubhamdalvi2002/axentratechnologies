@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from 'react';
 import { Menu, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
 import { CompanyLogo } from './CompanyLogo';
 import { Link, useRouter } from '../lib/router';
 
@@ -46,7 +47,12 @@ export const CorporateHeader: React.FC = () => {
 
   return (
     <>
-      <header className="sticky top-0 z-50 h-12 w-full bg-white/80 backdrop-blur-md border-b border-black/[0.08]">
+      <motion.header
+        initial={{ opacity: 0, y: -12 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.4, ease: [0.22, 1, 0.36, 1] }}
+        className="sticky top-0 z-50 h-12 w-full bg-white/80 backdrop-blur-md border-b border-black/[0.08]"
+      >
         <nav
           aria-label="Primary navigation"
           className="max-w-[1120px] mx-auto h-full px-5 sm:px-8 flex items-center justify-between gap-8"
@@ -54,7 +60,7 @@ export const CorporateHeader: React.FC = () => {
           {/* Zone 1: Brand Wordmark & Logo */}
           <Link
             to="/"
-            className="whitespace-nowrap shrink-0 flex items-center rounded-md focus-visible:outline-2 focus-visible:outline-[#0071e3]"
+            className="whitespace-nowrap shrink-0 flex items-center rounded-md transition-opacity duration-150 hover:opacity-80 focus-visible:outline-2 focus-visible:outline-[#0071e3]"
             aria-label="Axentra Technologies Home"
           >
             <CompanyLogo size="xs" compactText />
@@ -69,13 +75,21 @@ export const CorporateHeader: React.FC = () => {
                   key={item.to}
                   to={item.to}
                   aria-current={active ? 'page' : undefined}
-                  className={`text-[12.5px] leading-none tracking-[-0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 py-1 ${
+                  className={`relative text-[12.5px] leading-none tracking-[-0.01em] whitespace-nowrap shrink-0 transition-colors duration-150 py-2 ${
                     active
                       ? 'text-[#1d1d1f] font-medium'
                       : 'text-[#6e6e73] hover:text-[#1d1d1f] font-normal'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {active && (
+                    <motion.span
+                      layoutId="corp-nav-indicator"
+                      transition={{ type: 'spring', stiffness: 380, damping: 32 }}
+                      aria-hidden="true"
+                      className="absolute inset-x-0 -bottom-[11px] h-[2px] rounded-full bg-[#1d1d1f]"
+                    />
+                  )}
                 </Link>
               );
             })}
@@ -85,7 +99,7 @@ export const CorporateHeader: React.FC = () => {
           <div className="flex items-center gap-3 shrink-0">
             <Link
               to="/contact"
-              className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium px-3.5 py-1.5 transition-colors duration-150 whitespace-nowrap shrink-0"
+              className="hidden sm:inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[12px] font-medium px-3.5 py-1.5 shadow-[0_1px_6px_rgba(0,113,227,0.22)] hover:shadow-[0_4px_12px_rgba(0,113,227,0.3)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 whitespace-nowrap shrink-0"
             >
               Start a Project
             </Link>
@@ -96,7 +110,7 @@ export const CorporateHeader: React.FC = () => {
               aria-expanded={mobileMenuOpen}
               aria-controls="mobile-navigation-drawer"
               aria-label={mobileMenuOpen ? 'Close navigation menu' : 'Open navigation menu'}
-              className="lg:hidden p-2 -mr-2 rounded-lg text-[#1d1d1f] hover:bg-black/[0.05] transition-colors cursor-pointer"
+              className="lg:hidden p-2 -mr-2 rounded-lg text-[#1d1d1f] hover:bg-black/[0.05] active:scale-95 transition-all cursor-pointer"
             >
               {mobileMenuOpen ? (
                 <X className="w-5 h-5 stroke-[1.75]" aria-hidden="true" />
@@ -106,47 +120,68 @@ export const CorporateHeader: React.FC = () => {
             </button>
           </div>
         </nav>
-      </header>
+      </motion.header>
 
       {/* Mobile Full-Screen Menu */}
-      {mobileMenuOpen && (
-        <div
-          id="mobile-navigation-drawer"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Mobile navigation"
-          className="fixed inset-0 top-12 z-40 bg-white lg:hidden overflow-y-auto px-6 py-8 flex flex-col justify-between"
-        >
-          <div className="flex flex-col space-y-2">
-            {NAV_ITEMS.map((item) => {
-              const active = isActive(item);
-              return (
-                <Link
-                  key={item.to}
-                  to={item.to}
-                  aria-current={active ? 'page' : undefined}
-                  onClick={() => setMobileMenuOpen(false)}
-                  className={`py-3 border-b border-black/[0.06] text-[28px] leading-[1.2] tracking-[-0.02em] font-semibold transition-colors ${
-                    active ? 'text-[#0071e3]' : 'text-[#1d1d1f] hover:text-[#0071e3]'
-                  }`}
-                >
-                  {item.label}
-                </Link>
-              );
-            })}
-          </div>
+      <AnimatePresence>
+        {mobileMenuOpen && (
+          <motion.div
+            id="mobile-navigation-drawer"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Mobile navigation"
+            initial={{ opacity: 0, y: -12 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -12 }}
+            transition={{ duration: 0.24, ease: [0.22, 1, 0.36, 1] }}
+            className="fixed inset-0 top-12 z-40 bg-white lg:hidden overflow-y-auto px-6 py-8 flex flex-col justify-between"
+          >
+            <div className="flex flex-col space-y-2">
+              {NAV_ITEMS.map((item, idx) => {
+                const active = isActive(item);
+                return (
+                  <motion.div
+                    key={item.to}
+                    initial={{ opacity: 0, x: -16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    transition={{
+                      duration: 0.28,
+                      delay: 0.04 + idx * 0.04,
+                      ease: [0.22, 1, 0.36, 1],
+                    }}
+                  >
+                    <Link
+                      to={item.to}
+                      aria-current={active ? 'page' : undefined}
+                      onClick={() => setMobileMenuOpen(false)}
+                      className={`block py-3 border-b border-black/[0.06] text-[28px] leading-[1.2] tracking-[-0.02em] font-semibold transition-colors ${
+                        active ? 'text-[#0071e3]' : 'text-[#1d1d1f] hover:text-[#0071e3]'
+                      }`}
+                    >
+                      {item.label}
+                    </Link>
+                  </motion.div>
+                );
+              })}
+            </div>
 
-          <div className="pt-8 space-y-4">
-            <Link
-              to="/contact"
-              onClick={() => setMobileMenuOpen(false)}
-              className="w-full inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[17px] font-medium px-6 py-3.5 transition-colors"
+            <motion.div
+              initial={{ opacity: 0, y: 12 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3, delay: 0.22, ease: [0.22, 1, 0.36, 1] }}
+              className="pt-8 space-y-4"
             >
-              Start a Project
-            </Link>
-          </div>
-        </div>
-      )}
+              <Link
+                to="/contact"
+                onClick={() => setMobileMenuOpen(false)}
+                className="w-full inline-flex items-center justify-center rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[17px] font-medium px-6 py-3.5 shadow-[0_4px_16px_rgba(0,113,227,0.22)] transition-all"
+              >
+                Start a Project
+              </Link>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </>
   );
 };

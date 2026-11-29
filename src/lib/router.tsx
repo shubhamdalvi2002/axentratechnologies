@@ -8,7 +8,7 @@ export interface RouterContextValue {
 
 const RouterContext = createContext<RouterContextValue | null>(null);
 
-function normalizeUrl(to: string): { pathname: string; search: string; full: string } {
+function normalizeUrl(to: string): { pathname: string; search: string; hash: string; full: string } {
   const url = new URL(to, window.location.origin);
   const cleanPath = url.pathname.length > 1 && url.pathname.endsWith('/')
     ? url.pathname.slice(0, -1)
@@ -16,7 +16,8 @@ function normalizeUrl(to: string): { pathname: string; search: string; full: str
   return {
     pathname: cleanPath || '/',
     search: url.search,
-    full: `${cleanPath || '/'}${url.search}`,
+    hash: url.hash,
+    full: `${cleanPath || '/'}${url.search}${url.hash}`,
   };
 }
 
@@ -40,7 +41,20 @@ export const RouterProvider: React.FC<{ children: React.ReactNode }> = ({ childr
       window.history.pushState(null, '', next.full);
     }
     setLocationState({ pathname: next.pathname, search: next.search });
-    window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    if (next.hash) {
+      const targetId = next.hash.slice(1);
+      window.requestAnimationFrame(() => {
+        const el = document.getElementById(targetId);
+        if (el) {
+          const y = el.getBoundingClientRect().top + window.scrollY - 64;
+          window.scrollTo({ top: Math.max(0, y), left: 0, behavior: 'smooth' });
+        } else {
+          window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+        }
+      });
+    } else {
+      window.scrollTo({ top: 0, left: 0, behavior: 'instant' as ScrollBehavior });
+    }
   }, []);
 
   useEffect(() => {

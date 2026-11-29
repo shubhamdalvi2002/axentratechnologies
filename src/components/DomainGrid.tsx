@@ -56,13 +56,11 @@ export const DomainGrid: React.FC<DomainGridProps> = ({
             text="Available Internship Domain Tracks"
             as="h2"
             className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-2.5 justify-center"
-            stagger={0.04}
           />
           <AnimatedWords
             text="Select the domain track you want to enroll in. Gain structured deliverables, automated code evaluations, and verifiable credentials."
             as="p"
             className="text-slate-600 text-sm md:text-base justify-center"
-            stagger={0.015}
             delay={0.1}
           />
         </div>
@@ -125,6 +123,8 @@ export const DomainGrid: React.FC<DomainGridProps> = ({
                       <img
                         src={getDomainImage(d.id)}
                         alt={d.title}
+                        loading="lazy"
+                        decoding="async"
                         className="w-full h-full object-cover group-hover:scale-108 transition-transform duration-500 ease-out"
                         referrerPolicy="no-referrer"
                         onError={(e) => {

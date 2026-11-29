@@ -1,4 +1,4 @@
-import { DomainTrack, TaskItem, CertificateData, TaskSubmission } from '../types';
+import { DomainTrack, TaskItem, CertificateData } from '../types';
 
 export const INITIAL_DOMAINS: DomainTrack[] = [
   {
@@ -398,47 +398,6 @@ export function OrderList() {
     dueDays: 2,
     status: 'completed',
     points: 100,
-    submission: {
-      id: 'sub-01',
-      taskId: 'task-jfs-03',
-      submittedAt: '2026-07-20T14:22:00Z',
-      codeOrContent: `// Complete Axios connection with custom Bearer token
-import React, { useEffect, useState } from 'react';
-import axios from 'axios';
-
-export function OrderList() {
-  const [orders, setOrders] = useState([]);
-  const [loading, setLoading] = useState(true);
-
-  useEffect(() => {
-    const token = localStorage.getItem('token');
-    axios.get('/api/orders?page=0&size=10', {
-      headers: { Authorization: \`Bearer \${token}\` }
-    }).then(res => {
-      setOrders(res.data.content);
-      setLoading(false);
-    });
-  }, []);
-
-  return <div>{loading ? 'Loading...' : JSON.stringify(orders)}</div>;
-}`,
-      aiReview: {
-        score: 95,
-        feedback: 'Excellent integration of Axios with Bearer token header and pagination params!',
-        strengths: ['Proper Authorization header usage', 'State management for loading', 'Pagination query params included'],
-        improvements: ['Add error handling catch block for network failures'],
-        passed: true,
-      }
-    },
-    mentorFeedback: {
-      id: 'mf-01',
-      taskId: 'task-jfs-03',
-      mentorName: 'Vikram Sharma (Lead Java Architect)',
-      status: 'approved',
-      grade: 'A+',
-      comments: 'Great work! Clean API consumption. Approved to proceed to next task.',
-      reviewedAt: '2026-07-21T09:15:00Z',
-    }
   },
 
   // MERN Stack Tasks

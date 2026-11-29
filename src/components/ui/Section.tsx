@@ -28,7 +28,10 @@ export const Section: React.FC<SectionProps> = ({
     : 'py-24 md:py-32 lg:py-36';
 
   return (
-    <section id={id} className={`${surfaceClasses[variant]} ${spacingClasses} ${className}`}>
+    <section
+      id={id}
+      className={`overflow-x-clip ${surfaceClasses[variant]} ${spacingClasses} ${className}`}
+    >
       {children}
     </section>
   );

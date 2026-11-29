@@ -1,6 +1,6 @@
 import React, { useState } from 'react';
 import { Linkedin } from 'lucide-react';
-import craftImg from '../assets/images/corp_design_craft_1795784585659.jpg';
+import craftImg from '../assets/images/corp_design_craft_1795784585659.webp';
 import { TEAM_MEMBERS } from '../data/team';
 import { PageMeta } from '../components/PageMeta';
 import { Container } from '../components/ui/Container';
@@ -46,7 +46,7 @@ export const AboutPage: React.FC = () => {
       <Section variant="white" className="pt-16 pb-20 md:pt-24 md:pb-24">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-            <Reveal className="lg:col-span-7 space-y-5">
+            <Reveal direction="left" immediate className="lg:col-span-7 space-y-5">
               <SectionHeading
                 eyebrow="About Axentra Technologies"
                 title="Built to turn complex business problems into calm, dependable software."
@@ -61,15 +61,15 @@ export const AboutPage: React.FC = () => {
               </p>
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-5">
-              <div className="rounded-[24px] overflow-hidden border border-black/[0.08] bg-[#f5f5f7]">
+            <Reveal direction="scale" immediate delay={0.12} className="lg:col-span-5">
+              <div className="group rounded-[24px] overflow-hidden border border-black/[0.08] bg-[#f5f5f7] shadow-[0_8px_32px_rgba(0,0,0,0.04)]">
                 {!imgErr ? (
                   <img
                     src={craftImg}
                     alt="Axentra Technologies product design and planning studio"
-                    referrerPolicy="no-referrer"
+                    decoding="async"
                     onError={() => setImgErr(true)}
-                    className="w-full h-[280px] sm:h-[340px] object-cover"
+                    className="w-full h-[280px] sm:h-[340px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                 ) : (
                   <div className="w-full h-[280px] sm:h-[340px] flex items-center justify-center p-8 text-[#6e6e73] text-sm">
@@ -86,8 +86,8 @@ export const AboutPage: React.FC = () => {
       <Section variant="alt">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <Reveal>
-              <div className="rounded-[24px] bg-white border border-black/[0.08] p-8 sm:p-10 h-full space-y-4">
+            <Reveal direction="left">
+              <div className="rounded-[24px] bg-white border border-black/[0.08] hover:border-black/[0.15] hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] hover:-translate-y-0.5 transition-all duration-300 p-8 sm:p-10 h-full space-y-4">
                 <p className="text-[13px] font-medium text-[#6e6e73]">Our Vision</p>
                 <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
                   Software that feels effortless to use and dependable to scale.
@@ -100,8 +100,8 @@ export const AboutPage: React.FC = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={0.08}>
-              <div className="rounded-[24px] bg-white border border-black/[0.08] p-8 sm:p-10 h-full space-y-4">
+            <Reveal direction="right" delay={0.08}>
+              <div className="rounded-[24px] bg-white border border-black/[0.08] hover:border-black/[0.15] hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] hover:-translate-y-0.5 transition-all duration-300 p-8 sm:p-10 h-full space-y-4">
                 <p className="text-[13px] font-medium text-[#6e6e73]">Our Mission</p>
                 <h2 className="text-[26px] font-semibold tracking-[-0.02em] text-[#1d1d1f]">
                   Bridge business strategy and practical engineering execution.
@@ -120,7 +120,7 @@ export const AboutPage: React.FC = () => {
       {/* Development Philosophy & Values */}
       <Section variant="white">
         <Container>
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Principles & Philosophy"
               title="How we think about software quality."
@@ -130,9 +130,9 @@ export const AboutPage: React.FC = () => {
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 gap-8">
             {VALUES.map((val, idx) => (
-              <Reveal key={val.title} delay={idx * 0.05}>
-                <div className="pt-6 border-t border-black/[0.08] space-y-2.5">
-                  <p className="text-[12px] font-medium text-[#6e6e73] tabular-nums">
+              <Reveal key={val.title} direction="up" delay={idx * 0.06}>
+                <div className="group pt-6 border-t border-black/[0.08] hover:border-[#0071e3]/50 transition-colors duration-300 space-y-2.5">
+                  <p className="text-[12px] font-medium text-[#6e6e73] group-hover:text-[#0071e3] tabular-nums transition-colors duration-200">
                     0{idx + 1}
                   </p>
                   <h3 className="text-[21px] font-semibold tracking-[-0.015em] text-[#1d1d1f]">
@@ -151,7 +151,7 @@ export const AboutPage: React.FC = () => {
       {/* Approach & Commitment to Quality */}
       <Section variant="dark" compact>
         <Container>
-          <Reveal>
+          <Reveal direction="scale">
             <div className="max-w-3xl space-y-5">
               <p className="text-[13px] font-medium text-[#86868b]">Commitment to Quality</p>
               <h2 className="text-[clamp(1.75rem,3.5vw,2.75rem)] font-semibold tracking-[-0.025em] leading-[1.12] text-white">
@@ -180,7 +180,7 @@ export const AboutPage: React.FC = () => {
       {TEAM_MEMBERS.length > 0 && (
         <Section variant="white">
           <Container>
-            <Reveal>
+            <Reveal direction="up">
               <SectionHeading
                 eyebrow="Leadership & Engineering"
                 title="People behind Axentra Technologies."
@@ -188,36 +188,35 @@ export const AboutPage: React.FC = () => {
             </Reveal>
 
             <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
-              {TEAM_MEMBERS.map((member) => (
-                <div
-                  key={member.id}
-                  className="rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] p-7 space-y-4"
-                >
-                  {member.photoUrl && (
-                    <img
-                      src={member.photoUrl}
-                      alt={member.name}
-                      referrerPolicy="no-referrer"
-                      className="w-16 h-16 rounded-full object-cover"
-                    />
-                  )}
-                  <div>
-                    <h3 className="text-[18px] font-semibold text-[#1d1d1f]">{member.name}</h3>
-                    <p className="text-[13px] text-[#6e6e73]">{member.role}</p>
+              {TEAM_MEMBERS.map((member, idx) => (
+                <Reveal key={member.id} direction="up" delay={idx * 0.05}>
+                  <div className="rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] p-7 space-y-4 h-full">
+                    {member.photoUrl && (
+                      <img
+                        src={member.photoUrl}
+                        alt={member.name}
+                        referrerPolicy="no-referrer"
+                        className="w-16 h-16 rounded-full object-cover"
+                      />
+                    )}
+                    <div>
+                      <h3 className="text-[18px] font-semibold text-[#1d1d1f]">{member.name}</h3>
+                      <p className="text-[13px] text-[#6e6e73]">{member.role}</p>
+                    </div>
+                    <p className="text-[14px] leading-[1.55] text-[#6e6e73]">{member.bio}</p>
+                    {member.linkedin && (
+                      <a
+                        href={member.linkedin}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1.5 text-[13px] text-[#0066cc] hover:underline"
+                      >
+                        <Linkedin className="w-4 h-4" aria-hidden="true" />
+                        <span>LinkedIn</span>
+                      </a>
+                    )}
                   </div>
-                  <p className="text-[14px] leading-[1.55] text-[#6e6e73]">{member.bio}</p>
-                  {member.linkedin && (
-                    <a
-                      href={member.linkedin}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1.5 text-[13px] text-[#0066cc] hover:underline"
-                    >
-                      <Linkedin className="w-4 h-4" aria-hidden="true" />
-                      <span>LinkedIn</span>
-                    </a>
-                  )}
-                </div>
+                </Reveal>
               ))}
             </div>
           </Container>

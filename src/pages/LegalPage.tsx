@@ -4,6 +4,7 @@ import { PageMeta } from '../components/PageMeta';
 import { Container } from '../components/ui/Container';
 import { Section } from '../components/ui/Section';
 import { SectionHeading } from '../components/ui/SectionHeading';
+import { Reveal } from '../components/ui/Reveal';
 
 interface LegalPageProps {
   type: 'privacy' | 'terms';
@@ -29,14 +30,17 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
 
       <Section variant="white" className="pt-16 pb-24">
         <Container size="narrow">
-          <SectionHeading
-            eyebrow="Legal"
-            title={isPrivacy ? 'Privacy Policy' : 'Terms of Service'}
-            align="left"
-            as="h1"
-          />
+          <Reveal direction="down" immediate>
+            <SectionHeading
+              eyebrow="Legal"
+              title={isPrivacy ? 'Privacy Policy' : 'Terms of Service'}
+              align="left"
+              as="h1"
+            />
+          </Reveal>
 
-          <div className="mt-10 space-y-6 text-[15px] leading-[1.7] text-[#6e6e73]">
+          <Reveal direction="up" immediate delay={0.1}>
+            <div className="mt-10 space-y-6 text-[15px] leading-[1.7] text-[#6e6e73]">
             {isPrivacy ? (
               <>
                 <p>
@@ -83,7 +87,8 @@ export const LegalPage: React.FC<LegalPageProps> = ({ type }) => {
                 </p>
               </>
             )}
-          </div>
+            </div>
+          </Reveal>
         </Container>
       </Section>
     </>

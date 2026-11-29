@@ -3,27 +3,13 @@ import {
   Code2,
   Database,
   Server,
-  Cpu,
   Smartphone,
   Cloud,
   ShieldCheck,
-  BarChart2,
-  Terminal,
-  Globe,
-  Layers,
-  Box,
-  FileCode,
   Layout,
-  TestTube2,
-  Sparkles,
-  Link2,
+  Box,
   Brain,
-  Search,
-  PenTool,
-  Lock,
-  Workflow,
   Table,
-  CheckCircle2,
 } from 'lucide-react';
 
 export interface TechItem {
@@ -87,7 +73,7 @@ export function getTechLogo(tag: string): TechItem {
     return {
       name: tag,
       icon: (
-        <svg className="w-3.5 h-3.5 animate-spin-slow" viewBox="0 0 24 24" fill="none" stroke="#0284C7" strokeWidth="2">
+        <svg className="w-3.5 h-3.5" viewBox="0 0 24 24" fill="none" stroke="#0284C7" strokeWidth="2">
           <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(0 12 12)" />
           <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(60 12 12)" />
           <ellipse cx="12" cy="12" rx="9" ry="3.5" transform="rotate(120 12 12)" />

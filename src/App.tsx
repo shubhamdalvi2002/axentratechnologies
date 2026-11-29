@@ -1,5 +1,5 @@
 import React, { Suspense, lazy, useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'motion/react';
+import { AnimatePresence, MotionConfig, motion } from 'motion/react';
 import { CertificateData, DomainTrack, TaskItem, ViewMode } from './types';
 import {
   getActiveDomainId,
@@ -11,20 +11,31 @@ import {
 import { RouterProvider, useRouter } from './lib/router';
 import { CorporateHeader } from './components/CorporateHeader';
 import { CorporateFooter } from './components/CorporateFooter';
-import { Preloader } from './components/Preloader';
 import { PageMeta } from './components/PageMeta';
 import { HomePage } from './pages/HomePage';
-import { ServicesPage } from './pages/ServicesPage';
-import { PortfolioPage } from './pages/PortfolioPage';
-import { AboutPage } from './pages/AboutPage';
-import { ContactPage } from './pages/ContactPage';
-import { InternshipsLandingPage } from './pages/InternshipsLandingPage';
-import { LegalPage } from './pages/LegalPage';
 import { Container } from './components/ui/Container';
 import { Section } from './components/ui/Section';
 import { Button } from './components/ui/Button';
 
-// Lazy-load internship workspace modules so corporate landing loads fast
+// Lazy-load secondary corporate pages and internship workspace modules to keep initial Home load fast
+const ServicesPage = lazy(() =>
+  import('./pages/ServicesPage').then((m) => ({ default: m.ServicesPage }))
+);
+const PortfolioPage = lazy(() =>
+  import('./pages/PortfolioPage').then((m) => ({ default: m.PortfolioPage }))
+);
+const AboutPage = lazy(() =>
+  import('./pages/AboutPage').then((m) => ({ default: m.AboutPage }))
+);
+const ContactPage = lazy(() =>
+  import('./pages/ContactPage').then((m) => ({ default: m.ContactPage }))
+);
+const InternshipsLandingPage = lazy(() =>
+  import('./pages/InternshipsLandingPage').then((m) => ({ default: m.InternshipsLandingPage }))
+);
+const LegalPage = lazy(() =>
+  import('./pages/LegalPage').then((m) => ({ default: m.LegalPage }))
+);
 const InternshipWorkspaceLayout = lazy(() =>
   import('./components/InternshipWorkspaceLayout').then((m) => ({
     default: m.InternshipWorkspaceLayout,
@@ -41,6 +52,12 @@ const CertificateSection = lazy(() =>
 );
 const ProcessSteps = lazy(() =>
   import('./components/ProcessSteps').then((m) => ({ default: m.ProcessSteps }))
+);
+
+const PageFallback: React.FC = () => (
+  <div className="min-h-[60vh] flex items-center justify-center bg-white text-[#6e6e73] text-sm">
+    Loading...
+  </div>
 );
 
 const WorkspaceFallback: React.FC = () => (
@@ -275,10 +292,18 @@ function AppContent() {
 
   return (
     <div className={isInternshipSubRoute ? 'min-h-screen flex flex-col bg-slate-50' : 'corp-theme min-h-screen flex flex-col'}>
-      <Preloader />
       <CorporateHeader />
 
-      <main className="flex-1">{renderRoute()}</main>
+      <main className="flex-1">
+        <motion.div
+          key={isInternshipSubRoute ? 'internship-workspace' : pathname}
+          initial={{ opacity: 0.94 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+        >
+          <Suspense fallback={<PageFallback />}>{renderRoute()}</Suspense>
+        </motion.div>
+      </main>
 
       <CorporateFooter />
 
@@ -302,8 +327,10 @@ function AppContent() {
 
 export default function App() {
   return (
-    <RouterProvider>
-      <AppContent />
-    </RouterProvider>
+    <MotionConfig reducedMotion="user">
+      <RouterProvider>
+        <AppContent />
+      </RouterProvider>
+    </MotionConfig>
   );
 }

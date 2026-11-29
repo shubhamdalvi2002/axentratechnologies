@@ -213,7 +213,7 @@ export const ContactPage: React.FC = () => {
 
       <Section variant="white" className="pt-16 pb-20 md:pt-24 md:pb-28">
         <Container>
-          <Reveal>
+          <Reveal direction="down" immediate>
             <SectionHeading
               eyebrow="Start a Project"
               title="Tell us what you are building."
@@ -224,7 +224,7 @@ export const ContactPage: React.FC = () => {
 
           <div className="mt-14 grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-start">
             {/* Form Column */}
-            <Reveal delay={0.05} className="lg:col-span-8">
+            <Reveal direction="left" immediate delay={0.08} className="lg:col-span-8">
               <div className="rounded-[28px] bg-[#f5f5f7] border border-black/[0.08] p-6 sm:p-10">
                 {status === 'success' ? (
                   <div className="py-10 text-center space-y-4">
@@ -504,7 +504,7 @@ export const ContactPage: React.FC = () => {
                       <button
                         type="submit"
                         disabled={status === 'submitting'}
-                        className="rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[15px] font-medium px-7 py-3 transition-colors inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed"
+                        className="group rounded-full bg-[#0071e3] hover:bg-[#0077ed] text-white text-[15px] font-medium px-7 py-3 shadow-[0_2px_10px_rgba(0,113,227,0.18)] hover:shadow-[0_6px_20px_rgba(0,113,227,0.28)] hover:-translate-y-0.5 active:translate-y-0 active:scale-[0.98] transition-all duration-200 inline-flex items-center gap-2 cursor-pointer disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:translate-y-0"
                       >
                         {status === 'submitting' ? (
                           <>
@@ -513,7 +513,10 @@ export const ContactPage: React.FC = () => {
                           </>
                         ) : (
                           <>
-                            <Send className="w-4 h-4" aria-hidden="true" />
+                            <Send
+                              className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                              aria-hidden="true"
+                            />
                             <span>Submit Project Inquiry</span>
                           </>
                         )}
@@ -525,7 +528,7 @@ export const ContactPage: React.FC = () => {
             </Reveal>
 
             {/* Direct Contact Details Column */}
-            <Reveal delay={0.1} className="lg:col-span-4 space-y-6">
+            <Reveal direction="right" immediate delay={0.14} className="lg:col-span-4 space-y-6">
               <div className="rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] p-7 space-y-5">
                 <h2 className="text-[18px] font-semibold text-[#1d1d1f]">
                   Direct Contact
@@ -540,9 +543,12 @@ export const ContactPage: React.FC = () => {
                     <p className="text-[12px] text-[#6e6e73] mb-1">Business Email</p>
                     <a
                       href={`mailto:${COMPANY.email}`}
-                      className="inline-flex items-center gap-2 text-[#0066cc] hover:underline font-medium break-all"
+                      className="group inline-flex items-center gap-2 text-[#0066cc] hover:underline font-medium break-all"
                     >
-                      <Mail className="w-4 h-4 shrink-0" aria-hidden="true" />
+                      <Mail
+                        className="w-4 h-4 shrink-0 transition-transform duration-200 group-hover:scale-110"
+                        aria-hidden="true"
+                      />
                       <span>{COMPANY.email}</span>
                     </a>
                   </div>
@@ -568,18 +574,24 @@ export const ContactPage: React.FC = () => {
                         href={COMPANY.linkedin}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-[#1d1d1f] hover:text-[#0066cc] transition-colors"
+                        className="group inline-flex items-center gap-2 text-[#1d1d1f] hover:text-[#0066cc] transition-colors"
                       >
-                        <Linkedin className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+                        <Linkedin
+                          className="w-4 h-4 stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                          aria-hidden="true"
+                        />
                         <span>LinkedIn</span>
                       </a>
                       <a
                         href={COMPANY.instagram}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-2 text-[#1d1d1f] hover:text-[#0066cc] transition-colors"
+                        className="group inline-flex items-center gap-2 text-[#1d1d1f] hover:text-[#0066cc] transition-colors"
                       >
-                        <Instagram className="w-4 h-4 stroke-[1.5]" aria-hidden="true" />
+                        <Instagram
+                          className="w-4 h-4 stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                          aria-hidden="true"
+                        />
                         <span>Instagram</span>
                       </a>
                     </div>

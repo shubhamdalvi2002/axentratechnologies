@@ -1,16 +1,12 @@
 import express from 'express';
 import path from 'path';
-import { fileURLToPath } from 'url';
 import { GoogleGenAI } from '@google/genai';
 import { createServer as createViteServer } from 'vite';
-
-const __filename = fileURLToPath(import.meta.url);
-const __dirname = path.dirname(__filename);
 
 const app = express();
 const PORT = 3000;
 
-app.use(express.json({ limit: '10mb' }));
+app.use(express.json({ limit: '256kb' }));
 
 // Health check
 app.get('/api/health', (req, res) => {
@@ -127,11 +123,14 @@ app.post('/api/ai-review-task', async (req, res) => {
   try {
     const { taskTitle, taskDescription, requirements, submittedCode, notes } = req.body;
 
-    if (!submittedCode || submittedCode.trim().length < 10) {
+    if (typeof submittedCode !== 'string' || submittedCode.trim().length < 10) {
       return res.status(400).json({
         error: 'Submitted content is too short for automated AI evaluation.',
       });
     }
+
+    const boundedCode = submittedCode.trim().slice(0, 15000);
+    const boundedNotes = typeof notes === 'string' ? notes.trim().slice(0, 1500) : 'None provided';
 
     const apiKey = process.env.GEMINI_API_KEY;
 
@@ -141,17 +140,17 @@ app.post('/api/ai-review-task', async (req, res) => {
         const prompt = `You are a Senior Technical Mentor at Axentra Technologies.
 Review this student submission for the following task:
 
-Task Title: ${taskTitle}
-Description: ${taskDescription}
+Task Title: ${asCleanString(taskTitle, 200)}
+Description: ${asCleanString(taskDescription, 1000)}
 Requirements:
-${Array.isArray(requirements) ? requirements.map(r => `- ${r}`).join('\n') : requirements}
+${Array.isArray(requirements) ? requirements.slice(0, 10).map(r => `- ${asCleanString(r, 300)}`).join('\n') : asCleanString(requirements, 1000)}
 
 Student Code/Submission:
 \`\`\`
-${submittedCode}
+${boundedCode}
 \`\`\`
 
-Student Notes: ${notes || 'None provided'}
+Student Notes: ${boundedNotes}
 
 Provide a structured assessment as JSON with the following schema:
 {

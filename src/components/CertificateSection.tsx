@@ -52,13 +52,11 @@ export const CertificateSection: React.FC<CertificateSectionProps> = ({
             text="Finish with proof, not just a PDF."
             as="h2"
             className="text-2xl md:text-3xl font-extrabold text-slate-900 tracking-tight mb-3 justify-center"
-            stagger={0.04}
           />
           <AnimatedWords
             text="Every certificate issued by Axentra Technologies is tied to real task completion history and carries a globally unique verification ID."
             as="p"
             className="text-sm text-slate-600 justify-center"
-            stagger={0.018}
             delay={0.12}
           />
         </div>

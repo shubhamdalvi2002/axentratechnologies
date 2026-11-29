@@ -18,13 +18,16 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
   return (
     <Link
       to={`/services/${service.slug}`}
-      className={`group block rounded-[24px] p-7 sm:p-8 ${bgClass} border border-black/[0.08] shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_10px_32px_rgba(0,0,0,0.06)] hover:scale-[1.015] transition-all duration-300 flex flex-col justify-between h-full`}
+      className={`group block rounded-[24px] p-7 sm:p-8 ${bgClass} border border-black/[0.08] hover:border-black/[0.16] shadow-[0_4px_24px_rgba(0,0,0,0.03)] hover:shadow-[0_14px_36px_rgba(0,0,0,0.07)] hover:-translate-y-1 transition-all duration-300 ease-out flex flex-col justify-between h-full`}
     >
       <div>
-        <div className="w-11 h-11 rounded-2xl bg-black/[0.04] flex items-center justify-center mb-6">
-          <ServiceIcon icon={service.icon} className="w-5 h-5 text-[#1d1d1f]" />
+        <div className="w-11 h-11 rounded-2xl bg-black/[0.04] group-hover:bg-[#0071e3]/10 flex items-center justify-center mb-6 transition-all duration-300 group-hover:scale-105">
+          <ServiceIcon
+            icon={service.icon}
+            className="w-5 h-5 text-[#1d1d1f] group-hover:text-[#0071e3] transition-colors duration-300"
+          />
         </div>
-        <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#1d1d1f] mb-2.5">
+        <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#1d1d1f] mb-2.5 group-hover:text-[#000000] transition-colors">
           {service.title}
         </h3>
         <p className="text-[15px] leading-[1.5] text-[#6e6e73]">
@@ -36,7 +39,7 @@ export const ServiceCard: React.FC<ServiceCardProps> = ({
         <span className="text-[14px] font-normal text-[#0066cc] group-hover:underline inline-flex items-center gap-0.5">
           <span>Learn more</span>
           <ChevronRight
-            className="w-4 h-4 stroke-[1.75] transition-transform duration-200 group-hover:translate-x-0.5"
+            className="w-4 h-4 stroke-[1.75] transition-transform duration-200 ease-out group-hover:translate-x-1"
             aria-hidden="true"
           />
         </span>

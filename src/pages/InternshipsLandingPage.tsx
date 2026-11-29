@@ -1,11 +1,9 @@
 import React from 'react';
 import {
-  Compass,
   Clock,
   Award,
   Code2,
   Sparkles,
-  CheckCircle2,
   ExternalLink,
   ArrowRight,
 } from 'lucide-react';
@@ -101,19 +99,28 @@ export const InternshipsLandingPage: React.FC = () => {
       {/* Hero */}
       <Section variant="white" className="pt-16 pb-20 md:pt-24 md:pb-24 border-b border-black/[0.08]">
         <Container>
-          <Reveal>
-            <div className="max-w-3xl mx-auto text-center space-y-5">
+          <div className="max-w-3xl mx-auto text-center space-y-5">
+            <Reveal direction="down" immediate delay={0.04} distance={14}>
               <p className="text-[13px] font-medium text-[#6e6e73]">
                 Axentra Experiential Learning Program
               </p>
+            </Reveal>
+
+            <Reveal direction="up" immediate delay={0.1} distance={18}>
               <h1 className="text-[clamp(2.25rem,5vw,4.25rem)] font-semibold tracking-[-0.03em] leading-[1.06] text-[#1d1d1f] [text-wrap:balance]">
                 Virtual internships built around real engineering tasks.
               </h1>
+            </Reveal>
+
+            <Reveal direction="fade" immediate delay={0.18}>
               <p className="text-[18px] leading-[1.55] text-[#6e6e73] max-w-2xl mx-auto">
                 Designed for engineering and technology students ready to practice real-world
                 deliverables, structured submissions, and verifiable credentials.
               </p>
-              <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+            </Reveal>
+
+            <div className="pt-4 flex flex-wrap items-center justify-center gap-4">
+              <Reveal direction="up" immediate delay={0.24}>
                 <Button
                   href={COMPANY.internshipFormUrl}
                   target="_blank"
@@ -123,19 +130,21 @@ export const InternshipsLandingPage: React.FC = () => {
                 >
                   Apply Now (3 & 6 Months)
                 </Button>
+              </Reveal>
+              <Reveal direction="up" immediate delay={0.3}>
                 <Button to="/internships/domains" variant="link" size="lg">
                   Browse Domain Tracks
                 </Button>
-              </div>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
       {/* Durations */}
       <Section variant="alt">
         <Container>
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Program Durations"
               title="Current enrollment options."
@@ -145,11 +154,11 @@ export const InternshipsLandingPage: React.FC = () => {
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {DURATIONS.map((plan, idx) => (
-              <Reveal key={plan.duration} delay={idx * 0.05}>
+              <Reveal key={plan.duration} direction="up" delay={idx * 0.06}>
                 <div
-                  className={`rounded-[24px] p-7 border h-full flex flex-col justify-between ${
+                  className={`rounded-[24px] p-7 border h-full flex flex-col justify-between transition-all duration-300 ${
                     plan.active
-                      ? 'bg-white border-black/[0.1] shadow-[0_4px_24px_rgba(0,0,0,0.04)]'
+                      ? 'bg-white border-black/[0.1] hover:border-black/[0.18] shadow-[0_4px_24px_rgba(0,0,0,0.04)] hover:shadow-[0_12px_32px_rgba(0,0,0,0.07)] hover:-translate-y-1'
                       : 'bg-white/60 border-black/[0.06] opacity-75'
                   }`}
                 >
@@ -178,10 +187,13 @@ export const InternshipsLandingPage: React.FC = () => {
                         href={COMPANY.internshipFormUrl}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline"
+                        className="group inline-flex items-center gap-1.5 text-[14px] font-medium text-[#0066cc] hover:underline"
                       >
                         <span>Apply via Form</span>
-                        <ExternalLink className="w-3.5 h-3.5" aria-hidden="true" />
+                        <ExternalLink
+                          className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                          aria-hidden="true"
+                        />
                       </a>
                     ) : (
                       <span className="text-[13px] text-[#6e6e73]">
@@ -199,7 +211,7 @@ export const InternshipsLandingPage: React.FC = () => {
       {/* Available Domains Preview */}
       <Section variant="white">
         <Container>
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Specialized Tracks"
               title="Explore domain tracks across software, data, core, and cloud."
@@ -209,10 +221,10 @@ export const InternshipsLandingPage: React.FC = () => {
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {featuredDomains.map((domain, idx) => (
-              <Reveal key={domain.id} delay={idx * 0.04}>
+              <Reveal key={domain.id} direction="up" delay={idx * 0.04}>
                 <Link
                   to={`/internships/domains/${domain.id}`}
-                  className="block rounded-[20px] bg-[#f5f5f7] border border-black/[0.08] p-6 hover:scale-[1.015] transition-transform duration-200 h-full"
+                  className="block rounded-[20px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.16] hover:bg-white hover:shadow-[0_10px_28px_rgba(0,0,0,0.05)] hover:-translate-y-1 p-6 transition-all duration-300 h-full"
                 >
                   <p className="text-[12px] text-[#6e6e73] mb-2">
                     {domain.category} · {domain.totalTasks} tasks
@@ -228,18 +240,18 @@ export const InternshipsLandingPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-10 text-center">
-            <Button to="/internships/domains" variant="primary">
+          <Reveal direction="up" delay={0.12} className="mt-10 text-center">
+            <Button to="/internships/domains" variant="primary" showChevron>
               View All {INITIAL_DOMAINS.length} Domain Tracks
             </Button>
-          </div>
+          </Reveal>
         </Container>
       </Section>
 
       {/* Learning Roadmap & How It Works */}
       <Section variant="alt">
         <Container>
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Learning Roadmap"
               title="How the internship workflow operates."
@@ -249,8 +261,8 @@ export const InternshipsLandingPage: React.FC = () => {
 
           <div className="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {HOW_IT_WORKS_STEPS.map((step, idx) => (
-              <Reveal key={step.num} delay={idx * 0.05}>
-                <div className="rounded-[22px] bg-white border border-black/[0.08] p-7 h-full space-y-2.5">
+              <Reveal key={step.num} direction="up" delay={idx * 0.06}>
+                <div className="rounded-[22px] bg-white border border-black/[0.08] hover:border-black/[0.15] hover:shadow-[0_10px_28px_rgba(0,0,0,0.05)] hover:-translate-y-1 transition-all duration-300 p-7 h-full space-y-2.5">
                   <span className="text-[12px] font-medium text-[#0071e3] tabular-nums">
                     {step.num}
                   </span>
@@ -261,11 +273,11 @@ export const InternshipsLandingPage: React.FC = () => {
             ))}
           </div>
 
-          <div className="mt-8 text-center">
+          <Reveal direction="fade" delay={0.1} className="mt-8 text-center">
             <Button to="/internships/how-it-works" variant="link">
               View Detailed Process Guide
             </Button>
-          </div>
+          </Reveal>
         </Container>
       </Section>
 
@@ -273,9 +285,12 @@ export const InternshipsLandingPage: React.FC = () => {
       <Section variant="white">
         <Container>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-            <Reveal>
-              <div className="rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] p-8 h-full space-y-3">
-                <Code2 className="w-6 h-6 text-[#1d1d1f] stroke-[1.5]" aria-hidden="true" />
+            <Reveal direction="left">
+              <div className="group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.15] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-all duration-300 p-8 h-full space-y-3">
+                <Code2
+                  className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
                 <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
                   Tasks & Submissions
                 </h3>
@@ -286,18 +301,24 @@ export const InternshipsLandingPage: React.FC = () => {
                 <div className="pt-2">
                   <Link
                     to="/internships/domains"
-                    className="text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
+                    className="group/link text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Open domain workspace</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               </div>
             </Reveal>
 
-            <Reveal delay={0.06}>
-              <div className="rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] p-8 h-full space-y-3">
-                <Sparkles className="w-6 h-6 text-[#1d1d1f] stroke-[1.5]" aria-hidden="true" />
+            <Reveal direction="up" delay={0.08}>
+              <div className="group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.15] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-all duration-300 p-8 h-full space-y-3">
+                <Sparkles
+                  className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
                 <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
                   AI-Assisted Feedback
                 </h3>
@@ -308,9 +329,12 @@ export const InternshipsLandingPage: React.FC = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={0.12}>
-              <div className="rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] p-8 h-full space-y-3">
-                <Award className="w-6 h-6 text-[#1d1d1f] stroke-[1.5]" aria-hidden="true" />
+            <Reveal direction="right" delay={0.14}>
+              <div className="group rounded-[24px] bg-[#f5f5f7] border border-black/[0.08] hover:border-black/[0.15] hover:-translate-y-1 hover:shadow-[0_12px_32px_rgba(0,0,0,0.05)] transition-all duration-300 p-8 h-full space-y-3">
+                <Award
+                  className="w-6 h-6 text-[#1d1d1f] stroke-[1.5] transition-transform duration-200 group-hover:scale-110"
+                  aria-hidden="true"
+                />
                 <h3 className="text-[20px] font-semibold text-[#1d1d1f]">
                   Certificate Verification
                 </h3>
@@ -321,10 +345,13 @@ export const InternshipsLandingPage: React.FC = () => {
                 <div className="pt-2">
                   <Link
                     to="/internships/certificates"
-                    className="text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
+                    className="group/link text-[14px] text-[#0066cc] hover:underline inline-flex items-center gap-1"
                   >
                     <span>Verify a certificate</span>
-                    <ArrowRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowRight
+                      className="w-3.5 h-3.5 transition-transform duration-200 group-hover/link:translate-x-1"
+                      aria-hidden="true"
+                    />
                   </Link>
                 </div>
               </div>
@@ -336,7 +363,7 @@ export const InternshipsLandingPage: React.FC = () => {
       {/* FAQs */}
       <Section variant="alt">
         <Container size="narrow">
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Frequently Asked Questions"
               title="Common questions about the internship program."
@@ -345,8 +372,8 @@ export const InternshipsLandingPage: React.FC = () => {
 
           <div className="mt-10 space-y-4">
             {FAQS.map((item, idx) => (
-              <Reveal key={item.q} delay={idx * 0.05}>
-                <div className="rounded-[20px] bg-white border border-black/[0.08] p-6 sm:p-7 space-y-2">
+              <Reveal key={item.q} direction="up" delay={idx * 0.06}>
+                <div className="rounded-[20px] bg-white border border-black/[0.08] hover:border-black/[0.14] transition-colors duration-200 p-6 sm:p-7 space-y-2">
                   <h3 className="text-[17px] font-semibold text-[#1d1d1f]">{item.q}</h3>
                   <p className="text-[15px] leading-[1.6] text-[#6e6e73]">{item.a}</p>
                 </div>
@@ -359,7 +386,7 @@ export const InternshipsLandingPage: React.FC = () => {
       {/* Final Apply CTA */}
       <Section variant="dark" compact>
         <Container size="narrow">
-          <Reveal className="text-center space-y-5">
+          <Reveal direction="scale" className="text-center space-y-5">
             <div className="inline-flex items-center gap-2 text-[13px] text-[#a1a1a6]">
               <Clock className="w-4 h-4" aria-hidden="true" />
               <span>3 Months & 6 Months Tracks Open</span>

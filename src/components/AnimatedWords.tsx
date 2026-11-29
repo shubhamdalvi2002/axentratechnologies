@@ -4,9 +4,7 @@ import { motion } from 'motion/react';
 interface AnimatedWordsProps {
   text: string;
   className?: string;
-  wordClassName?: string;
   delay?: number;
-  stagger?: number;
   as?: 'h1' | 'h2' | 'h3' | 'h4' | 'p' | 'span' | 'div';
 }
 

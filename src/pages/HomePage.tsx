@@ -1,8 +1,8 @@
 import React, { useState } from 'react';
-import { Check, ArrowRight, FolderKanban, GraduationCap } from 'lucide-react';
-import studioHeroImg from '../assets/images/corp_studio_hero_1795784561880.jpg';
-import architectureDarkImg from '../assets/images/corp_architecture_dark_1795784562327.jpg';
-import designCraftImg from '../assets/images/corp_design_craft_1795784585659.jpg';
+import { Check, ArrowRight, FolderKanban, GraduationCap, ExternalLink } from 'lucide-react';
+import studioHeroImg from '../assets/images/corp_studio_hero_1795784561880.webp';
+import architectureDarkImg from '../assets/images/corp_architecture_dark_1795784562327.webp';
+import designCraftImg from '../assets/images/corp_design_craft_1795784585659.webp';
 import { SERVICES } from '../data/services';
 import { PORTFOLIO_PROJECTS } from '../data/projects';
 import { getTechLogo } from '../utils/getTechLogo';
@@ -117,40 +117,61 @@ export const HomePage: React.FC = () => {
       />
 
       {/* 1. Hero Section */}
-      <Section variant="white" className="pt-16 pb-20 md:pt-24 md:pb-28">
-        <Container>
+      <Section variant="white" className="relative pt-16 pb-20 md:pt-24 md:pb-28">
+        {/* Subtle Ambient Background Aura */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute top-0 left-1/2 -translate-x-1/2 w-[780px] h-[360px] rounded-full bg-gradient-to-b from-[#0071e3]/[0.06] to-transparent blur-3xl opacity-60"
+        />
+
+        <Container className="relative z-10">
           <div className="max-w-4xl mx-auto text-center">
-            <Reveal>
+            <Reveal direction="down" immediate delay={0.04} distance={14}>
               <p className="text-[13px] font-medium text-[#6e6e73] tracking-[0.01em] mb-4">
                 Software Engineering & Digital Transformation
               </p>
-              <h1 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.035em] leading-[1.05] text-[#1d1d1f] [text-wrap:balance]">
-                Software engineered for what your business builds next.
-              </h1>
+            </Reveal>
+
+            <h1 className="text-[clamp(2.5rem,5.5vw,5rem)] font-semibold tracking-[-0.035em] leading-[1.05] text-[#1d1d1f] [text-wrap:balance]">
+              <Reveal direction="up" immediate delay={0.08} distance={18}>
+                <span className="block">Software engineered for</span>
+              </Reveal>
+              <Reveal direction="up" immediate delay={0.16} distance={18}>
+                <span className="block">what your business builds next.</span>
+              </Reveal>
+            </h1>
+
+            <Reveal direction="fade" immediate delay={0.24}>
               <p className="mt-6 text-[18px] md:text-[21px] leading-[1.45] text-[#6e6e73] max-w-2xl mx-auto font-normal">
                 Axentra Technologies helps businesses, startups and organizations turn ideas into
                 powerful digital products and software solutions.
               </p>
-              <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
+            </Reveal>
+
+            <div className="mt-8 flex flex-wrap items-center justify-center gap-5">
+              <Reveal direction="up" immediate delay={0.3} distance={14}>
                 <Button to="/contact" variant="primary" size="lg">
                   Start Your Project
                 </Button>
+              </Reveal>
+              <Reveal direction="up" immediate delay={0.36} distance={14}>
                 <Button to="/services" variant="link" size="lg">
                   Explore Our Services
                 </Button>
-              </div>
-            </Reveal>
+              </Reveal>
+            </div>
           </div>
 
-          <Reveal delay={0.12} className="mt-14 md:mt-16">
-            <div className="rounded-[28px] overflow-hidden border border-black/[0.08] bg-[#f5f5f7] shadow-[0_8px_40px_rgba(0,0,0,0.05)]">
+          <Reveal direction="scale" immediate delay={0.32} className="mt-14 md:mt-16">
+            <div className="group rounded-[28px] overflow-hidden border border-black/[0.08] bg-[#f5f5f7] shadow-[0_8px_40px_rgba(0,0,0,0.05)] hover:shadow-[0_16px_52px_rgba(0,0,0,0.08)] transition-shadow duration-500">
               {!heroImgErr ? (
                 <img
                   src={studioHeroImg}
                   alt="Axentra Technologies software engineering workstation"
-                  referrerPolicy="no-referrer"
+                  decoding="async"
+                  fetchPriority="high"
                   onError={() => setHeroImgErr(true)}
-                  className="w-full h-[260px] sm:h-[380px] md:h-[480px] object-cover"
+                  className="w-full h-[260px] sm:h-[380px] md:h-[480px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.018]"
                 />
               ) : (
                 <div className="w-full h-[260px] sm:h-[380px] md:h-[480px] bg-gradient-to-br from-[#f5f5f7] to-[#e8e8ed] flex items-center justify-center p-8 text-center">
@@ -168,7 +189,7 @@ export const HomePage: React.FC = () => {
       <Section variant="alt">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-16 items-center">
-            <Reveal className="lg:col-span-6 space-y-6">
+            <Reveal direction="left" className="lg:col-span-6 space-y-6">
               <SectionHeading
                 eyebrow="Who We Are"
                 title="Thoughtful engineering from first blueprint to production scale."
@@ -185,13 +206,15 @@ export const HomePage: React.FC = () => {
                   'Full-lifecycle product design, engineering, cloud deployment, and maintenance',
                   'Architecture tailored to your operational complexity and growth stage',
                   'Clear milestone visibility with direct engineering accountability',
-                ].map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span className="mt-1 w-5 h-5 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
-                      <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
-                    </span>
-                    <span>{point}</span>
-                  </li>
+                ].map((point, idx) => (
+                  <Reveal key={point} direction="left" delay={0.08 + idx * 0.06} distance={14}>
+                    <li className="flex items-start gap-3">
+                      <span className="mt-1 w-5 h-5 rounded-full bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
+                        <Check className="w-3.5 h-3.5 stroke-[2]" aria-hidden="true" />
+                      </span>
+                      <span>{point}</span>
+                    </li>
+                  </Reveal>
                 ))}
               </ul>
               <div className="pt-2">
@@ -201,15 +224,16 @@ export const HomePage: React.FC = () => {
               </div>
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-6">
-              <div className="rounded-[24px] overflow-hidden border border-black/[0.08] bg-white shadow-[0_6px_30px_rgba(0,0,0,0.04)]">
+            <Reveal direction="right" delay={0.1} className="lg:col-span-6">
+              <div className="group rounded-[24px] overflow-hidden border border-black/[0.08] bg-white shadow-[0_6px_30px_rgba(0,0,0,0.04)] hover:shadow-[0_14px_40px_rgba(0,0,0,0.07)] transition-shadow duration-300">
                 {!craftImgErr ? (
                   <img
                     src={designCraftImg}
                     alt="Product design wireframes and engineering architecture desk"
-                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     onError={() => setCraftImgErr(true)}
-                    className="w-full h-[300px] sm:h-[380px] object-cover"
+                    className="w-full h-[300px] sm:h-[380px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                 ) : (
                   <div className="w-full h-[300px] sm:h-[380px] bg-[#e8e8ed] flex items-center justify-center p-8 text-[#6e6e73] text-sm">
@@ -225,7 +249,7 @@ export const HomePage: React.FC = () => {
       {/* 3. Services Overview */}
       <Section variant="white">
         <Container>
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="What We Build"
               title="Comprehensive software capabilities under one roof."
@@ -235,7 +259,7 @@ export const HomePage: React.FC = () => {
 
           <div className="mt-14 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {SERVICES.map((service, index) => (
-              <Reveal key={service.id} delay={index * 0.04}>
+              <Reveal key={service.id} direction="up" delay={index * 0.05}>
                 <ServiceCard service={service} surface="alt" />
               </Reveal>
             ))}
@@ -246,7 +270,7 @@ export const HomePage: React.FC = () => {
       {/* 4. Technologies We Use */}
       <Section variant="alt" id="technologies">
         <Container>
-          <Reveal>
+          <Reveal direction="down">
             <SectionHeading
               eyebrow="Technologies We Use"
               title="Proven engineering tools across web, mobile, AI, and cloud."
@@ -255,7 +279,7 @@ export const HomePage: React.FC = () => {
           </Reveal>
 
           {/* Marquee Strip using getTechLogo */}
-          <Reveal delay={0.06} className="mt-12">
+          <Reveal direction="fade" delay={0.08} className="mt-12">
             <div className="relative overflow-hidden py-3">
               <div
                 aria-hidden="true"
@@ -278,7 +302,7 @@ export const HomePage: React.FC = () => {
                       return (
                         <div
                           key={`${dupIndex}-${techName}`}
-                          className="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white border border-black/[0.08] shadow-[0_2px_12px_rgba(0,0,0,0.03)] shrink-0"
+                          className="flex items-center gap-3 px-5 py-3.5 rounded-2xl bg-white border border-black/[0.08] hover:border-black/[0.16] shadow-[0_2px_12px_rgba(0,0,0,0.03)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.06)] hover:-translate-y-0.5 transition-all duration-200 shrink-0"
                         >
                           <span
                             className={`w-8 h-8 rounded-xl border flex items-center justify-center shrink-0 ${tech.bgClass}`}
@@ -299,16 +323,16 @@ export const HomePage: React.FC = () => {
           </Reveal>
 
           {/* Static Core Technical Competencies Grid */}
-          <Reveal delay={0.08} className="mt-12">
+          <div className="mt-12">
             <TechGrid />
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
       {/* 5. Why Choose Axentra */}
       <Section variant="white">
         <Container>
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Why Axentra"
               title="Engineering principles that protect your investment."
@@ -318,9 +342,9 @@ export const HomePage: React.FC = () => {
 
           <div className="mt-14 grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-x-10 gap-y-10">
             {WHY_CHOOSE_ITEMS.map((item, idx) => (
-              <Reveal key={item.title} delay={idx * 0.04}>
-                <div className="pt-6 border-t border-black/[0.08]">
-                  <p className="text-[12px] font-medium text-[#6e6e73] tabular-nums mb-2">
+              <Reveal key={item.title} direction="up" delay={idx * 0.05}>
+                <div className="group pt-6 border-t border-black/[0.08] hover:border-[#0071e3]/50 transition-colors duration-300">
+                  <p className="text-[12px] font-medium text-[#6e6e73] group-hover:text-[#0071e3] tabular-nums mb-2 transition-colors duration-200">
                     0{idx + 1}
                   </p>
                   <h3 className="text-[20px] font-semibold tracking-[-0.015em] text-[#1d1d1f] mb-2">
@@ -340,7 +364,7 @@ export const HomePage: React.FC = () => {
       <Section variant="dark">
         <Container>
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center mb-14">
-            <Reveal className="lg:col-span-6 space-y-5">
+            <Reveal direction="left" className="lg:col-span-6 space-y-5">
               <SectionHeading
                 eyebrow="How We Deliver"
                 title="A clear seven-stage engineering process."
@@ -350,15 +374,16 @@ export const HomePage: React.FC = () => {
               />
             </Reveal>
 
-            <Reveal delay={0.1} className="lg:col-span-6">
-              <div className="rounded-[24px] overflow-hidden border border-white/[0.12] bg-[#1d1d1f]">
+            <Reveal direction="right" delay={0.1} className="lg:col-span-6">
+              <div className="group rounded-[24px] overflow-hidden border border-white/[0.12] hover:border-white/[0.22] bg-[#1d1d1f] transition-colors duration-300">
                 {!darkImgErr ? (
                   <img
                     src={architectureDarkImg}
                     alt="Modular engineering infrastructure architecture"
-                    referrerPolicy="no-referrer"
+                    loading="lazy"
+                    decoding="async"
                     onError={() => setDarkImgErr(true)}
-                    className="w-full h-[220px] sm:h-[260px] object-cover"
+                    className="w-full h-[220px] sm:h-[260px] object-cover transition-transform duration-700 ease-out group-hover:scale-[1.025]"
                   />
                 ) : (
                   <div className="w-full h-[220px] sm:h-[260px] bg-[#1d1d1f] flex items-center justify-center p-6 text-[#a1a1a6] text-sm">
@@ -371,8 +396,8 @@ export const HomePage: React.FC = () => {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
             {PROCESS_STAGES.map((stage, idx) => (
-              <Reveal key={stage.step} delay={idx * 0.04}>
-                <div className="rounded-[20px] bg-[#1d1d1f] border border-white/[0.1] p-6 h-full flex flex-col justify-between">
+              <Reveal key={stage.step} direction="up" delay={idx * 0.05}>
+                <div className="group rounded-[20px] bg-[#1d1d1f] border border-white/[0.1] hover:border-white/[0.24] hover:bg-[#242426] hover:-translate-y-1 transition-all duration-300 ease-out p-6 h-full flex flex-col justify-between">
                   <div>
                     <span className="text-[12px] font-medium text-[#2997ff] tabular-nums">
                       {stage.step}
@@ -394,7 +419,7 @@ export const HomePage: React.FC = () => {
       {/* 7. Portfolio Preview */}
       <Section variant="white" id="portfolio">
         <Container>
-          <Reveal>
+          <Reveal direction="up">
             <SectionHeading
               eyebrow="Our Work"
               title="Portfolio & Real Client Builds"
@@ -403,7 +428,7 @@ export const HomePage: React.FC = () => {
           </Reveal>
 
           {PORTFOLIO_PROJECTS.length === 0 ? (
-            <Reveal delay={0.1} className="mt-12">
+            <Reveal direction="scale" delay={0.1} className="mt-12">
               <div className="rounded-[28px] bg-[#f5f5f7] border border-black/[0.08] p-10 sm:p-14 text-center max-w-3xl mx-auto">
                 <div className="w-12 h-12 rounded-2xl bg-white border border-black/[0.08] flex items-center justify-center mx-auto mb-5">
                   <FolderKanban className="w-5 h-5 text-[#1d1d1f] stroke-[1.5]" aria-hidden="true" />
@@ -441,75 +466,106 @@ export const HomePage: React.FC = () => {
                     : project.screenshots.slice(1, 4);
 
                 return (
-                  <Reveal key={project.id} delay={0.05}>
-                    <div className="rounded-[28px] bg-[#f5f5f7] border border-black/[0.08] p-6 sm:p-10">
-                      <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-                        <div className="lg:col-span-5 space-y-5">
-                          <div className="text-[13px] text-[#6e6e73]">
-                            <span className="font-medium text-[#0066cc]">
-                              {project.category}
+                  <div
+                    key={project.id}
+                    className="rounded-[28px] bg-[#f5f5f7] border border-black/[0.08] p-6 sm:p-10"
+                  >
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+                      <Reveal direction="left" className="lg:col-span-5 space-y-5">
+                        <div className="text-[13px] text-[#6e6e73]">
+                          <span className="font-medium text-[#0066cc]">
+                            {project.category}
+                          </span>
+                          <span aria-hidden="true"> · </span>
+                          <span>{project.screenshots.length} Screens</span>
+                        </div>
+
+                        <h3 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.15] text-[#1d1d1f]">
+                          {project.title}
+                        </h3>
+
+                        <p className="text-[15.5px] leading-[1.6] text-[#6e6e73]">
+                          {project.summary}
+                        </p>
+
+                        <div className="flex flex-wrap gap-2 pt-1">
+                          {project.modules.map((mod) => (
+                            <span
+                              key={mod}
+                              className="px-3 py-1 rounded-full bg-white border border-black/[0.08] hover:border-black/20 text-[12.5px] font-medium text-[#1d1d1f] transition-colors"
+                            >
+                              {mod}
                             </span>
-                            <span aria-hidden="true"> · </span>
-                            <span>{project.screenshots.length} Screens</span>
-                          </div>
+                          ))}
+                        </div>
 
-                          <h3 className="text-[26px] sm:text-[32px] font-semibold tracking-[-0.02em] leading-[1.15] text-[#1d1d1f]">
-                            {project.title}
-                          </h3>
-
-                          <p className="text-[15.5px] leading-[1.6] text-[#6e6e73]">
-                            {project.summary}
-                          </p>
-
-                          <div className="flex flex-wrap gap-2 pt-1">
-                            {project.modules.map((mod) => (
-                              <span
-                                key={mod}
-                                className="px-3 py-1 rounded-full bg-white border border-black/[0.08] text-[12.5px] font-medium text-[#1d1d1f]"
-                              >
-                                {mod}
-                              </span>
-                            ))}
-                          </div>
-
-                          <div className="pt-2 flex flex-wrap items-center gap-4">
-                            <Button to="/portfolio" variant="primary" showChevron>
-                              Explore Full Gallery ({project.screenshots.length} Screens)
-                            </Button>
+                        <div className="pt-2 flex flex-wrap items-center gap-4">
+                          <Button to={`/portfolio#${project.slug}`} variant="primary" showChevron>
+                            Explore Gallery ({project.screenshots.length} Screens)
+                          </Button>
+                          {project.liveUrl ? (
+                            <a
+                              href={project.liveUrl}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline"
+                            >
+                              <span>Visit Live Site</span>
+                              <ExternalLink
+                                className="w-3.5 h-3.5 transition-transform duration-200 group-hover:translate-x-0.5 group-hover:-translate-y-0.5"
+                                aria-hidden="true"
+                              />
+                            </a>
+                          ) : (
                             <Button to="/contact" variant="link">
                               Discuss a Similar Build
                             </Button>
-                          </div>
+                          )}
                         </div>
+                      </Reveal>
 
-                        <div className="lg:col-span-7 space-y-3">
+                      <div className="lg:col-span-7 space-y-3">
+                        <Reveal direction="scale" delay={0.08}>
                           <Link
-                            to="/portfolio"
+                            to={`/portfolio#${project.slug}`}
                             aria-label={`Open ${project.title} portfolio gallery`}
-                            className="group block rounded-[20px] overflow-hidden border border-black/[0.08] bg-[#f8f6f2] shadow-[0_6px_28px_rgba(0,0,0,0.05)]"
+                            className="group block rounded-[20px] overflow-hidden border border-black/[0.08] hover:border-black/[0.16] bg-[#f8f6f2] shadow-[0_6px_28px_rgba(0,0,0,0.05)] hover:shadow-[0_14px_38px_rgba(0,0,0,0.09)] transition-all duration-300"
                           >
-                            <div className="aspect-[1680/815] overflow-hidden">
+                            <div
+                              className="overflow-hidden"
+                              style={{
+                                aspectRatio: `${project.screenshots[0]?.width ?? 1680} / ${project.screenshots[0]?.height ?? 815}`,
+                              }}
+                            >
                               <img
                                 src={project.coverImage}
-                                alt={`${project.title} main dashboard interface`}
-                                width={1680}
-                                height={815}
+                                alt={`${project.title} main showcase interface`}
+                                width={project.screenshots[0]?.width ?? 1680}
+                                height={project.screenshots[0]?.height ?? 815}
                                 loading="lazy"
                                 decoding="async"
-                                className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.015]"
+                                className="w-full h-full object-contain transition-transform duration-500 ease-out group-hover:scale-[1.02]"
                               />
                             </div>
                           </Link>
+                        </Reveal>
 
-                          <div className="grid grid-cols-3 gap-3">
-                            {previewThumbs.map((shot) => (
+                        <div className="grid grid-cols-3 gap-3">
+                          {previewThumbs.map((shot, thumbIdx) => (
+                            <Reveal
+                              key={shot.id}
+                              direction="up"
+                              delay={0.12 + thumbIdx * 0.06}
+                            >
                               <Link
-                                key={shot.id}
-                                to="/portfolio"
+                                to={`/portfolio#${project.slug}`}
                                 aria-label={`View ${shot.title} in ${project.title} gallery`}
-                                className="group rounded-[14px] overflow-hidden border border-black/[0.08] bg-white hover:border-black/20 transition-colors"
+                                className="group block rounded-[14px] overflow-hidden border border-black/[0.08] bg-white hover:border-black/20 hover:-translate-y-0.5 hover:shadow-md transition-all duration-200"
                               >
-                                <div className="aspect-[1680/815] bg-[#f8f6f2] overflow-hidden">
+                                <div
+                                  className="bg-[#f8f6f2] overflow-hidden"
+                                  style={{ aspectRatio: `${shot.width} / ${shot.height}` }}
+                                >
                                   <img
                                     src={shot.src}
                                     alt={shot.alt}
@@ -517,31 +573,34 @@ export const HomePage: React.FC = () => {
                                     height={shot.height}
                                     loading="lazy"
                                     decoding="async"
-                                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.02]"
+                                    className="w-full h-full object-contain transition-transform duration-300 group-hover:scale-[1.03]"
                                   />
                                 </div>
                                 <p className="px-2.5 py-1.5 text-[11.5px] font-medium text-[#1d1d1f] truncate border-t border-black/[0.05]">
                                   {shot.title}
                                 </p>
                               </Link>
-                            ))}
-                          </div>
+                            </Reveal>
+                          ))}
                         </div>
                       </div>
                     </div>
-                  </Reveal>
+                  </div>
                 );
               })}
 
-              <div className="text-center pt-2">
+              <Reveal direction="fade" delay={0.1} className="text-center pt-2">
                 <Link
                   to="/portfolio"
-                  className="inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline"
+                  className="group inline-flex items-center gap-1.5 text-[15px] font-medium text-[#0066cc] hover:underline"
                 >
-                  <span>Inspect all Admin & Shop Counter screens</span>
-                  <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                  <span>View all project galleries on Portfolio</span>
+                  <ArrowRight
+                    className="w-4 h-4 transition-transform duration-200 group-hover:translate-x-1"
+                    aria-hidden="true"
+                  />
                 </Link>
-              </div>
+              </Reveal>
             </div>
           )}
         </Container>
@@ -550,30 +609,36 @@ export const HomePage: React.FC = () => {
       {/* 8. Business Call-To-Action */}
       <Section variant="alt">
         <Container size="narrow">
-          <Reveal className="text-center space-y-6">
-            <SectionHeading
-              eyebrow="Start a Conversation"
-              title="Ready to turn your software idea into a reliable product?"
-              subtitle="Share your goals, timeline, and requirements. Our team will respond with clear next steps and architectural recommendations."
-            />
+          <div className="text-center space-y-6">
+            <Reveal direction="scale">
+              <SectionHeading
+                eyebrow="Start a Conversation"
+                title="Ready to turn your software idea into a reliable product?"
+                subtitle="Share your goals, timeline, and requirements. Our team will respond with clear next steps and architectural recommendations."
+              />
+            </Reveal>
             <div className="pt-2 flex flex-wrap items-center justify-center gap-5">
-              <Button to="/contact" variant="primary" size="lg">
-                Start Your Project
-              </Button>
-              <Button to="/services" variant="link" size="lg">
-                Browse All Services
-              </Button>
+              <Reveal direction="up" delay={0.08}>
+                <Button to="/contact" variant="primary" size="lg">
+                  Start Your Project
+                </Button>
+              </Reveal>
+              <Reveal direction="up" delay={0.14}>
+                <Button to="/services" variant="link" size="lg">
+                  Browse All Services
+                </Button>
+              </Reveal>
             </div>
-          </Reveal>
+          </div>
         </Container>
       </Section>
 
       {/* 9. Internship Program Preview */}
       <Section variant="white" compact>
         <Container>
-          <Reveal>
-            <div className="rounded-[28px] border border-black/[0.08] bg-[#f5f5f7] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
-              <div className="max-w-2xl space-y-3">
+          <Reveal direction="up">
+            <div className="rounded-[28px] border border-black/[0.08] hover:border-black/[0.14] bg-[#f5f5f7] p-8 sm:p-12 flex flex-col md:flex-row items-start md:items-center justify-between gap-8 transition-colors duration-300">
+              <Reveal direction="left" delay={0.06} className="max-w-2xl space-y-3">
                 <div className="inline-flex items-center gap-2 text-[13px] font-medium text-[#6e6e73]">
                   <GraduationCap className="w-4 h-4 stroke-[1.5] text-[#1d1d1f]" aria-hidden="true" />
                   <span>For Engineering Students & Graduates</span>
@@ -586,12 +651,12 @@ export const HomePage: React.FC = () => {
                   internship tracks focused on practical tasks, code submissions, and certificate
                   verification.
                 </p>
-              </div>
-              <div className="shrink-0">
+              </Reveal>
+              <Reveal direction="right" delay={0.12} className="shrink-0">
                 <Button to="/internships" variant="secondary" showChevron>
                   Explore Internship Programs
                 </Button>
-              </div>
+              </Reveal>
             </div>
           </Reveal>
         </Container>

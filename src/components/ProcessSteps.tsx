@@ -1,5 +1,5 @@
 import React from 'react';
-import techShowcase from '../assets/images/tech_platform_showcase_1784790529834.jpg';
+import techShowcase from '../assets/images/tech_platform_showcase_1784790529834.webp';
 import { motion } from 'motion/react';
 import { AnimatedWords } from './AnimatedWords';
 
@@ -45,13 +45,11 @@ export const ProcessSteps: React.FC = () => {
               text="A structured roadmap built for practical engineering growth."
               as="h2"
               className="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight"
-              stagger={0.04}
             />
             <AnimatedWords
               text="Step away from generic video tutorials. Work on industry-standard project modules, build verified code artifacts, and stand out to hiring managers with cryptographically verifiable track records."
               as="p"
               className="text-sm text-slate-600 leading-relaxed"
-              stagger={0.015}
               delay={0.15}
             />
           </div>
@@ -67,7 +65,8 @@ export const ProcessSteps: React.FC = () => {
               <img
                 src={techShowcase}
                 alt="Axentra Platform Interactive Workflow"
-                referrerPolicy="no-referrer"
+                loading="lazy"
+                decoding="async"
                 className="w-full h-[220px] sm:h-[260px] object-cover group-hover:scale-105 transition-transform duration-500"
               />
               <div className="absolute inset-0 bg-slate-900/20" />

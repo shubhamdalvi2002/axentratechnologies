@@ -26,34 +26,6 @@ export interface TaskItem {
   dueDays: number;
   status: TaskStatus;
   points: number;
-  submission?: TaskSubmission;
-  mentorFeedback?: MentorFeedback;
-}
-
-export interface TaskSubmission {
-  id: string;
-  taskId: string;
-  submittedAt: string;
-  codeOrContent: string;
-  notes?: string;
-  attachments?: string[];
-  aiReview?: {
-    score: number;
-    feedback: string;
-    strengths: string[];
-    improvements: string[];
-    passed: boolean;
-  };
-}
-
-export interface MentorFeedback {
-  id: string;
-  taskId: string;
-  mentorName: string;
-  status: 'approved' | 'needs_revision' | 'rejected';
-  grade: 'A+' | 'A' | 'B' | 'C' | 'Pass';
-  comments: string;
-  reviewedAt: string;
 }
 
 export interface CertificateData {

@@ -11,7 +11,12 @@ import shopNewSaleImg from '../assets/images/projects/fcs/shoploginewsale.webp';
 import shopPendingBillsImg from '../assets/images/projects/fcs/shoploginpendingbills.webp';
 import shopSalesRecordImg from '../assets/images/projects/fcs/shoploginsalesrecord.webp';
 
-export type ScreenshotGroup = 'Authentication' | 'Admin Portal' | 'Shop Counter Portal';
+import finLightHomeImg from '../assets/images/projects/finnauracapital/homewithlighttheme.webp';
+import finDarkHomeImg from '../assets/images/projects/finnauracapital/homewithdarktheme.webp';
+import finServicesImg from '../assets/images/projects/finnauracapital/servicespage.webp';
+import finContactImg from '../assets/images/projects/finnauracapital/contactpage.webp';
+
+export type ScreenshotGroup = string;
 
 export interface ProjectScreenshot {
   id: string;
@@ -34,6 +39,7 @@ export interface PortfolioProject {
   modules: string[];
   screenshots: ProjectScreenshot[];
   coverImage: string;
+  liveUrl?: string;
 }
 
 export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
@@ -186,6 +192,71 @@ export const PORTFOLIO_PROJECTS: PortfolioProject[] = [
         alt: 'Family Chicken Shop unified login screen with username and password form',
         width: 1680,
         height: 815,
+      },
+    ],
+  },
+  {
+    id: 'finnaura-capital-platform',
+    slug: 'finnaura-capital',
+    title: 'Finnaura Capital',
+    client: 'Finnaura Capital',
+    category: 'Financial Advisory & Wealth Platform',
+    summary:
+      'A financial advisory and planning web platform featuring dual light and dark themes, interactive wealth calculators, market ticker strips, and direct client inquiry flows.',
+    modules: [
+      'Light & Dark Theme Switching',
+      'Market & Fund Ticker Strip',
+      'Interactive SIP, SWP, STP & EMI Calculators',
+      'Insurance & Advisory Navigation',
+      'Partner & Client Login Access',
+      'Direct Multi-Channel Contact Desk',
+    ],
+    coverImage: finLightHomeImg,
+    liveUrl: 'https://finnauracapital.vercel.app/',
+    screenshots: [
+      {
+        id: 'finnaura-home-light',
+        src: finLightHomeImg,
+        title: 'Home Page — Light Theme',
+        caption:
+          'Primary light-themed hero introducing Finnaura Capital with market ticker, Partner and Client login links, insurance navigation, and wealth advisory CTAs.',
+        group: 'Home & Themes',
+        alt: 'Finnaura Capital home page in light theme showing hero section, daily market update ticker, and navigation header',
+        width: 1680,
+        height: 822,
+      },
+      {
+        id: 'finnaura-home-dark',
+        src: finDarkHomeImg,
+        title: 'Home Page — Dark Theme',
+        caption:
+          'Matching dark-mode experience toggled directly from the navigation bar, preserving gold brand accents, ticker visibility, and action buttons.',
+        group: 'Home & Themes',
+        alt: 'Finnaura Capital home page in dark theme with gold accents and daily update ticker',
+        width: 1680,
+        height: 822,
+      },
+      {
+        id: 'finnaura-calculators',
+        src: finServicesImg,
+        title: 'Financial Calculators Suite',
+        caption:
+          'Interactive planning tools covering SIP, SWP, STP, Retirement, Loan EMI, and Goal estimation with sliders, breakdown cards, and market benchmark pills.',
+        group: 'Calculators & Tools',
+        alt: 'Finnaura Capital financial calculators screen displaying interactive SIP calculator sliders and return summary',
+        width: 1680,
+        height: 822,
+      },
+      {
+        id: 'finnaura-contact',
+        src: finContactImg,
+        title: 'Contact & Client Advisory Desk',
+        caption:
+          'Dedicated contact page combining direct phone, WhatsApp, email, account onboarding shortcuts, social links, and a structured enquiry form.',
+        group: 'Contact & Onboarding',
+        alt: 'Finnaura Capital contact page with direct support channels and client enquiry form',
+        width: 1680,
+        height: 822,
       },
     ],
   },
