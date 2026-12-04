@@ -5,8 +5,6 @@ import {
   FolderKanban,
   GraduationCap,
   ExternalLink,
-  Layers,
-  Cpu,
 } from 'lucide-react';
 import { AnimatePresence, motion, useReducedMotion } from 'motion/react';
 import studioHeroImg from '../assets/images/corp_studio_hero_1795784561880.webp';
@@ -357,7 +355,7 @@ export const HomePage: React.FC = () => {
             </div>
           </div>
 
-          <div className="relative mt-14 md:mt-16">
+          <div className="mt-14 md:mt-16">
             <ParallaxFrame offset={18}>
               <ClipImageReveal immediate delay={0.28} radius="28px" direction="up">
                 <div className="group rounded-[28px] overflow-hidden border border-black/[0.08] bg-[#f5f5f7] shadow-[0_12px_48px_rgba(0,0,0,0.06)] hover:shadow-[0_22px_60px_rgba(0,0,0,0.09)] transition-shadow duration-500">
@@ -380,51 +378,6 @@ export const HomePage: React.FC = () => {
                 </div>
               </ClipImageReveal>
             </ParallaxFrame>
-
-            {/* Floating Studio Capability Anchors (Desktop) */}
-            <div className="hidden lg:block pointer-events-none">
-              <ParallaxFrame
-                offset={14}
-                className="absolute -top-5 -left-4 z-20"
-              >
-                <Reveal direction="left" immediate delay={0.48} distance={18}>
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-white/90 backdrop-blur-xl border border-black/[0.08] shadow-[0_10px_30px_rgba(0,0,0,0.08)]">
-                    <span className="w-9 h-9 rounded-xl bg-[#0071e3]/10 text-[#0071e3] flex items-center justify-center shrink-0">
-                      <Layers className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-[12.5px] font-semibold text-[#1d1d1f] leading-tight">
-                        Full-Stack & Cloud
-                      </p>
-                      <p className="text-[11px] text-[#6e6e73] mt-0.5">
-                        React · Node.js · PostgreSQL
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              </ParallaxFrame>
-
-              <ParallaxFrame
-                offset={-16}
-                className="absolute -bottom-5 -right-4 z-20"
-              >
-                <Reveal direction="right" immediate delay={0.54} distance={18}>
-                  <div className="flex items-center gap-3 px-4 py-3 rounded-2xl bg-[#1d1d1f]/95 backdrop-blur-xl border border-white/[0.12] shadow-[0_14px_34px_rgba(0,0,0,0.18)]">
-                    <span className="w-9 h-9 rounded-xl bg-[#2997ff]/15 text-[#2997ff] flex items-center justify-center shrink-0">
-                      <Cpu className="w-4 h-4 stroke-[1.75]" aria-hidden="true" />
-                    </span>
-                    <div>
-                      <p className="text-[12.5px] font-semibold text-white leading-tight">
-                        AI & Custom Systems
-                      </p>
-                      <p className="text-[11px] text-[#a1a1a6] mt-0.5">
-                        Automation · ERP · Mobile
-                      </p>
-                    </div>
-                  </div>
-                </Reveal>
-              </ParallaxFrame>
-            </div>
           </div>
         </Container>
       </Section>
